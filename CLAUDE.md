@@ -72,6 +72,14 @@ Na końcu `thebibliography` (patrz §8). Podsekcje w sekcjach 4, 5, 6 i 7 mają 
 - Terminologia: **niepewność** (wielkość $u$) a **błąd** (rzeczywiste odchylenie, błąd systematyczny,
   źródło błędu). Nie mieszaj.
 - Definiuj każdy symbol zaraz po wzorze: „gdzie $a_1$ --- amplituda, $a_2$ --- przesunięcie…”.
+- Zdanie wprowadzające wzór w osobnej linii kończy się **dwukropkiem** („ma postać:”,
+  „wynosi~\cite{skrypt}:”, „otrzymując:”) — uwaga prowadzącego do Zurich, 16 miejsc.
+- „Wartość testu wynosi 3,0”, nie „test wynosi 3,0” (potoczne). Nie powtarzaj w tekście
+  liczb, które czytelnie widać w tabeli obok.
+- Nie odwołuj się do wymagań skryptu („skrypt wymaga trzech próbek”). W Procedurze nie
+  komentuj braków danych, które opisano już przy tabeli w Wynikach.
+- Nazywaj materiały konkretnie („olej silikonowy”, nie „olej”), unikaj potocznych
+  przysłówków („posmarowano lekko” → „pokryto cienką warstwą”), cudzysłów polski `,,…''`.
 - Myślnik: `---` ze spacjami. Zakres liczbowy: `--` (np. `4{,}3--4{,}6`).
 - Twarde spacje: `Rysunek~\ref{…}`, `Tabela~\ref{…}`, `wzór~\eqref{…}`, `\cite` poprzedzony `~`.
   Po jednoliterowych spójnikach/przyimkach (`w~`, `z~`, `i~`, `a~`, `o~`) też stawiaj `~`.
@@ -143,9 +151,13 @@ To najważniejsza i najczęściej poprawiana część. Zasady (m.in. z uwag prow
 4. Przyczyny błędów mają być **specyficzne dla tego pomiaru** (co zaobserwowano w laboratorium:
    wahania miernika > 10 %, wylana woda, porysowane soczewki, offset fotokomórek wyliczony
    z wyrazu wolnego), a nie ogólniki („błąd ludzki”, „niedokładność przyrządów”).
-5. Jeśli można, **oszacuj wielkość** efektu systematycznego (np. $\delta = -B_1/A_1 \approx 4{,}2$ cm).
-6. Gdy wynik ilościowo zawodzi, ale jakościowo zjawisko widać — napisz to na końcu jednym zdaniem.
-7. Bez wniosków ogólnikowych typu „ćwiczenie pozwoliło w pełni zrealizować cele”,
+5. Wybór modelu uzasadniaj **z góry, geometrią układu** (Zurich: grubość ~ średnica ≫ λ,
+   więc ośrodek nieograniczony, a nie cienki pręt), a wyniki traktuj jako potwierdzenie.
+   Rozbieżność dla stopów (mosiądz, aluminium) tłumacz **nieznanym składem stopu**, popartym
+   zmierzoną gęstością, a nie „błędem w tablicy”.
+6. Jeśli można, **oszacuj wielkość** efektu systematycznego (np. $\delta = -B_1/A_1 \approx 4{,}2$ cm).
+7. Gdy wynik ilościowo zawodzi, ale jakościowo zjawisko widać — napisz to na końcu jednym zdaniem.
+8. Bez wniosków ogólnikowych typu „ćwiczenie pozwoliło w pełni zrealizować cele”,
    „wynik jest zadowalający i świadczy o poprawności metodyki”.
 
 ## 8. Rysunki, tabele, bibliografia

@@ -75,9 +75,9 @@
 % -------------------------------------------
 
 W niniejszej pracy wyznaczono prędkość podłużnej fali ultradźwiękowej w mosiądzu, stali
-i~aluminium metodą echa ultradźwiękowego. Dla czterech próbek każdego materiału o grubościach
-ok.\ 10--30~mm zmierzono na oscyloskopie czasy dotarcia do głowicy odbiorczej impulsu
-bezpośredniego i~kolejnych ech, a prędkość wyznaczono z~nachylenia prostej $s(t)$ dopasowanej
+i~aluminium metodą echa ultradźwiękowego. Dla czterech próbek każdego materiału o~grubościach
+w~zakresie 10--30~mm zmierzono za pomocą oscyloskopu czasy dotarcia do głowicy odbiorczej
+impulsu bezpośredniego i~kolejnych ech. Prędkość wyznaczono z~nachylenia prostej $s(t)$ dopasowanej
 do drogi impulsu w~funkcji czasu. Z~mas i~wymiarów próbek wyznaczono gęstości materiałów,
 a z~gęstości i~prędkości --- moduły Younga. Wyniki porównano z~wartościami tablicowymi.
 
@@ -112,12 +112,12 @@ pręta przenoszą naprężenia $\sigma$, a element pręta między przekrojami $x
     \label{fig:element}
 \end{figure}
 
-Równanie ruchu tego elementu ma postać
+Równanie ruchu tego elementu ma postać:
 \begin{equation}
     \rho S \Delta x \frac{\partial^2 \xi}{\partial t^2} = S\sigma(x + \Delta x) - S\sigma(x),
     \label{eq:ruch}
 \end{equation}
-skąd w~granicy $\Delta x \to 0$
+skąd w~granicy $\Delta x \to 0$:
 \begin{equation}
     \rho \frac{\partial^2 \xi}{\partial t^2} = \frac{\partial \sigma}{\partial x}.
     \label{eq:ruch_gr}
@@ -128,13 +128,13 @@ Zgodnie z~prawem Hooke'a naprężenie jest proporcjonalne do odkształcenia wzgl
     \label{eq:hooke}
 \end{equation}
 gdzie $E$ --- moduł Younga. Podstawienie~\eqref{eq:hooke} do~\eqref{eq:ruch_gr} daje
-równanie falowe
+równanie falowe:
 \begin{equation}
     \frac{\partial^2 \xi}{\partial t^2} = \frac{E}{\rho}\frac{\partial^2 \xi}{\partial x^2},
     \label{eq:falowe}
 \end{equation}
 z~którego, przez porównanie z~ogólnym równaniem falowym, prędkość fali podłużnej
-w~cienkim pręcie wynosi~\cite{skrypt}
+w~cienkim pręcie wynosi~\cite{skrypt}:
 \begin{equation}
     v_\parallel^\text{pręt} = \sqrt{\frac{E}{\rho}}.
     \label{eq:u_pret}
@@ -142,7 +142,7 @@ w~cienkim pręcie wynosi~\cite{skrypt}
 
 \subsection{Fale poprzeczne i współczynnik Poissona}
 
-W~podobny sposób wyprowadza się prędkość fali poprzecznej,
+W~podobny sposób wyprowadza się prędkość fali poprzecznej:
 \begin{equation}
     v_\perp = \sqrt{\frac{G}{\rho}},
     \label{eq:u_poprz}
@@ -150,7 +150,7 @@ W~podobny sposób wyprowadza się prędkość fali poprzecznej,
 gdzie $G$ --- moduł sztywności, wiążący naprężenie ścinające $\tau$ z~kątem ścinania
 $\theta$: $\tau = G\theta$. Wydłużeniu ciała towarzyszy zmniejszenie jego wymiarów
 poprzecznych; stosunek względnego skrócenia poprzecznego do względnego wydłużenia to
-współczynnik Poissona $\nu$. Dla ciał izotropowych~\cite{skrypt}
+współczynnik Poissona $\nu$. Dla ciał izotropowych~\cite{skrypt}:
 \begin{equation}
     G = \frac{E}{2(1 + \nu)}, \qquad
     v_\perp = \sqrt{\frac{E}{2\rho(1 + \nu)}}.
@@ -162,7 +162,7 @@ współczynnik Poissona $\nu$. Dla ciał izotropowych~\cite{skrypt}
 Wzór~\eqref{eq:u_pret} zakłada, że pręt może swobodnie zmieniać swoje wymiary poprzeczne.
 Gdy rozmiary poprzeczne ośrodka są znacznie większe od długości fali, każdy element objętości
 odkształca się tylko w~kierunku podłużnym: skróceniu poprzecznemu przeciwdziała otaczający
-materiał, ośrodek jest efektywnie sztywniejszy, a prędkość fali podłużnej wynosi~\cite{skrypt}
+materiał, ośrodek jest efektywnie sztywniejszy, a prędkość fali podłużnej wynosi~\cite{skrypt}:
 \begin{equation}
     v_\parallel = \sqrt{\frac{E(1 - \nu)}{\rho(1 + \nu)(1 - 2\nu)}}
     = v_\parallel^\text{pręt}\sqrt{f(\nu)}, \qquad
@@ -172,7 +172,7 @@ materiał, ośrodek jest efektywnie sztywniejszy, a prędkość fali podłużnej
 Dla badanych metali $\nu = 0{,}29$--$0{,}34$, więc $f(\nu) = 1{,}31$--$1{,}54$, a prędkość
 $v_\parallel$ jest o~14--24\,\% większa od $v_\parallel^\text{pręt}$.
 
-Z~prędkości i~gęstości bezpośrednio wynika moduł podłużny (moduł fali w~ośrodku nieograniczonym)
+Z~prędkości i~gęstości bezpośrednio wynika moduł podłużny (moduł fali w~ośrodku nieograniczonym):
 \begin{equation}
     M = \rho v_\parallel^2 = E f(\nu),
     \label{eq:M}
@@ -183,24 +183,27 @@ a moduł Younga dopiero po przyjęciu współczynnika Poissona:
     \label{eq:E}
 \end{equation}
 Współczynnik $\nu$ można wyznaczyć bez tablic ze stosunku prędkości fal poprzecznej
-i~podłużnej w~ośrodku, który z~wzorów~\eqref{eq:G} i~\eqref{eq:u_osr} wynosi
+i~podłużnej w~ośrodku, który z~wzorów~\eqref{eq:G} i~\eqref{eq:u_osr} wynosi:
 \begin{equation}
     \left(\frac{v_\perp}{v_\parallel}\right)^2 = \frac{1 - 2\nu}{2(1 - \nu)}.
     \label{eq:nu}
 \end{equation}
 
-Dla ultradźwięków o~częstotliwościach rzędu megaherców długość fali w~metalach wynosi kilka
-milimetrów, mniej niż średnica badanych próbek (19--25~mm). Częstotliwości głowic nie mierzono,
-dlatego to, który z~wzorów~\eqref{eq:u_pret} i~\eqref{eq:u_osr} opisuje próbki, rozstrzyga się
-na podstawie wyników (podsekcja~\ref{sec:predkosc}).
+Wzór~\eqref{eq:u_pret} stosuje się do układów silnie wydłużonych, takich jak długie pręty
+i~struny. Badane próbki mają grubość 10--30~mm i~średnicę 19--25~mm, czyli wymiary podłużne
+i~poprzeczne tego samego rzędu, a dla ultradźwięków o~częstotliwościach rzędu megaherców
+długość fali w~metalach wynosi kilka milimetrów, mniej niż średnica próbek. Należy więc
+oczekiwać, że próbki opisuje wzór~\eqref{eq:u_osr}; oba wzory porównano z~wynikami
+w~podsekcji~\ref{sec:predkosc}.
 
 \subsection{Metoda echa ultradźwiękowego}
 
 Próbkę o~grubości $l$ umieszcza się między dwiema głowicami ultradźwiękowymi. Głowica
 nadawcza zamienia krótki impuls elektryczny z~generatora na impuls ultradźwiękowy, który
 przechodzi przez próbkę i~jest rejestrowany przez głowicę odbiorczą. Część energii impulsu
-odbija się od powierzchni próbki stykającej się z~głowicą odbiorczą, wraca do głowicy
-nadawczej, odbija się ponownie i~po raz drugi dociera do głowicy odbiorczej. Na ekranie
+odbija się od powierzchni próbki stykającej się z~głowicą odbiorczą, biegnie w~kierunku
+głowicy nadawczej, odbija się od przeciwległej powierzchni próbki i~ponownie dociera do głowicy
+odbiorczej; proces ten się powtarza. Na ekranie
 oscyloskopu powstaje ciąg równoodległych impulsów o~wykładniczo malejących amplitudach
 (Rysunek~\ref{fig:echo}): pierwszy odpowiada przejściu bezpośredniemu, kolejne --- echom~\cite{skrypt}.
 
@@ -213,7 +216,7 @@ oscyloskopu powstaje ciąg równoodległych impulsów o~wykładniczo malejących
 \end{figure}
 
 Każde kolejne echo przebywa w~próbce dodatkową drogę $2l$. Jeśli $n = 1$ oznacza impuls
-bezpośredni, a $n = 2, 3, \dots$ kolejne echa, droga $n$-tego impulsu w~próbce wynosi
+bezpośredni, a $n = 2, 3, \dots$ kolejne echa, droga $n$-tego impulsu w~próbce wynosi:
 \begin{equation}
     s_n = (2n - 1)\,l.
     \label{eq:droga}
@@ -231,7 +234,7 @@ gdzie $\tau_i$ --- czas przejścia impulsu przez grubość próbki $i$. Zależno
 jest liniowa; z~jej nachylenia wynika prędkość $v_\parallel = l_i/\tau_i$, a opóźnienie trafia
 do wyrazu wolnego i~nie wpływa na wynik.
 
-Gęstość walcowej próbki o~masie $m$, średnicy $d$ i~grubości $l$ wynosi
+Gęstość walcowej próbki o~masie $m$, średnicy $d$ i~grubości $l$ wynosi:
 \begin{equation}
     \rho = \frac{4m}{\pi d^2 l}.
     \label{eq:rho}
@@ -277,8 +280,8 @@ bez dzielenia przez $\sqrt{3}$; jest to wariant zachowawczy.
 Schemat blokowy układu przedstawiono na Rysunku~\ref{fig:schemat}, a jego zdjęcie na
 Rysunku~\ref{fig:uklad}. Dwie głowice ultradźwiękowe $G1$ i~$G2$ są zamocowane w~statywie
 jedna nad drugą. Badaną próbkę $M$ kładzie się na dolnej głowicy, która może się lekko
-przechylać i~dopasowuje się do ewentualnej nierównoległości podstaw próbki, a od góry dociska
-się ją górną głowicą. Impuls prostokątny z~generatora $IG$ trafia do głowicy nadawczej
+przechylać i~dopasowuje się do ewentualnej nierównoległości podstaw próbki, a z~góry dociska
+się ją głowicą $G1$. Impuls prostokątny z~generatora $IG$ trafia do głowicy nadawczej
 i~równocześnie na wejście oscyloskopu $O$, gdzie wyzwala podstawę czasu; sygnał głowicy
 odbiorczej trafia na drugie wejście oscyloskopu~\cite{skrypt}.
 
@@ -306,12 +309,12 @@ Wykorzystano:
     \item impulsowy generator wysokiej częstotliwości;
     \item oscyloskop cyfrowy Keysight EDUX1002A (pasmo 50~MHz, próbkowanie 1~GSa/s); czasy
           impulsów odczytywano z~niepewnością $u_t = 0{,}1$~µs;
-    \item 12 walcowych próbek: po cztery z~mosiądzu, stali i~aluminium (skrypt wymaga trzech),
+    \item 12 walcowych próbek: po cztery z~mosiądzu, stali i~aluminium,
           o~grubościach ok.\ 10, 19--20, 25 i~30~mm;
     \item suwmiarkę o~rozdzielczości $0{,}05$~mm do pomiaru grubości próbek, $u_l = 0{,}05$~mm;
     \item wagę laboratoryjną Radwag WLC~1/A2/C/2 (obciążenie maksymalne 1~kg, działka
           $d = 0{,}01$~g), $u_m = 0{,}01$~g;
-    \item olej do smarowania podstaw próbek, poprawiający przyleganie głowic.
+    \item olej silikonowy do smarowania podstaw próbek, poprawiający przyleganie głowic.
 \end{itemize}
 
 % -------------------------------------------
@@ -326,16 +329,14 @@ a masę zważono na wadze laboratoryjnej.
 
 \subsection{Czasy przelotu impulsów}
 
-Podstawy próbki posmarowano lekko olejem, próbkę umieszczono na dolnej głowicy i~dociśnięto
+Podstawy próbki pokryto cienką warstwą oleju silikonowego, próbkę umieszczono na dolnej głowicy i~dociśnięto
 górną. Podstawę czasu i~wzmocnienie oscyloskopu ustawiono tak, aby na ekranie był widoczny
 ciąg równoodległych impulsów o~wykładniczo malejących amplitudach (Rysunek~\ref{fig:echo}).
 Następnie odczytano czasy $t_1, \dots, t_5$ impulsu bezpośredniego i~kolejnych czterech ech,
 liczone od chwili wyzwolenia generatora. Za chwilę dotarcia impulsu przyjęto położenie jego
 najwyższego maksimum. Przesuwano podstawę czasu tak, aby to maksimum znalazło się na
 pionowej osi środkowej ekranu, po powiększeniu skali czasu dla dokładniejszego ustawienia,
-i~odczytywano przesunięcie (offset) podstawy czasu.
-Dla próbek 7, 8 i~12 piąty impuls, a dla próbki 10 czwarty i~piąty, miały amplitudę zbyt
-małą do odczytu, więc zmierzono tylko trzy lub cztery czasy. Pomiar powtórzono dla
+i~odczytywano przesunięcie (offset) podstawy czasu. Pomiar powtórzono dla
 wszystkich 12 próbek.
 
 % -------------------------------------------
@@ -461,7 +462,7 @@ $u_\delta = \sqrt{C_{22}}$, gdzie $C$ --- macierz kowariancji. Dla próbek, w~kt
 $\chi^2/\nu_\text{sw} > 1$ (próbki 4 i~12), niepewności parametrów pomnożono przez
 $\sqrt{\chi^2/\nu_\text{sw}}$ (2,38 i~1,57), żeby większy rozrzut ich punktów zmniejszał ich wagę
 w~średniej. Prędkość w~próbce wynosi
-$v_i = l_i/\tau_i$, a jej niepewność z~prawa propagacji niepewności
+$v_i = l_i/\tau_i$, a jej niepewność z~prawa propagacji niepewności:
 \begin{equation}
     \frac{u(v_i)}{v_i} = \sqrt{\left(\frac{u_\tau}{\tau_i}\right)^2 + \left(\frac{u_l}{l_i}\right)^2}.
     \label{eq:u_vi}
@@ -547,13 +548,13 @@ przypisań. Przy $s_n = (2n-1)\,l$ otrzymano $\chi^2/\nu_\text{sw} = 29/18$, $20
 różnych próbek nie układają się wtedy na żadnej wspólnej prostej.
 
 \paragraph{Prędkość materiału.}
-Prędkość dla materiału obliczono jako średnią ważoną po próbkach,
+Prędkość dla materiału obliczono jako średnią ważoną po próbkach:
 \begin{equation}
     \bar v = \frac{\sum_i v_i/u^2(v_i)}{\sum_i 1/u^2(v_i)}, \qquad
     u(\bar v) = \left(\sum_i \frac{1}{u^2(v_i)}\right)^{-1/2},
     \label{eq:sr_waz}
 \end{equation}
-otrzymując
+otrzymując:
 \begin{equation*}
     v_\text{mosiądz} = (4437 \pm 11)~\text{m/s}, \qquad
     v_\text{stal} = (5932 \pm 17)~\text{m/s}, \qquad
@@ -580,7 +581,7 @@ próbek o~$-1{,}4$; $-0{,}8$ i~$+1{,}1\,\%$, czyli o~najwyżej $1{,}5\,\sigma$ -
 \paragraph{Porównanie z~teorią.}
 Prędkości przewidywane przez wzory~\eqref{eq:u_pret} (pręt) i~\eqref{eq:u_osr} (ośrodek
 o~dużych rozmiarach poprzecznych) obliczono z~$E$ i~$\rho$ z~Tabeli~\ref{tab:tablica},
-z~niepewnością
+z~niepewnością:
 \begin{equation}
     \frac{u(v_\text{teor})}{v_\text{teor}} = \frac{1}{2}\sqrt{\left(\frac{u_E}{E}\right)^2
     + \left(\frac{u_\rho}{\rho}\right)^2 + \left(\frac{\mathrm{d}\ln f}{\mathrm{d}\nu}\,u_\nu\right)^2},
@@ -600,7 +601,7 @@ $u(v) = 5$~m/s (połowa ostatniej cyfry).
              pręta~\eqref{eq:u_pret} i~dla ośrodka~\eqref{eq:u_osr} (z~$E$, $\rho$, $\nu$
              z~Tabeli~\ref{tab:tablica}), ze skryptu~\cite{skrypt} i~z~literatury~\cite{sound}.
              W~nawiasach test zgodności $|\bar v - v_\text{teor}|/\sqrt{u^2(\bar v) + u^2(v_\text{teor})}$.
-             Wszystkie prędkości w~m/s.}
+             Wszystkie prędkości podano w~m/s.}
     \label{tab:teoria}
     \begin{tabular}{lccccc}
         \toprule
@@ -615,9 +616,8 @@ $u(v) = 5$~m/s (połowa ostatniej cyfry).
 \end{table}
 
 Dla wszystkich trzech materiałów zmierzona prędkość jest zgodna ze wzorem~\eqref{eq:u_osr}
-(test $\le 0{,}9$) i~niezgodna ze wzorem~\eqref{eq:u_pret} (test $6{,}6$--$49{,}7$).
-Z~wartością ze skryptu zgodny jest wynik dla stali ($0{,}3$); dla aluminium test wynosi $3{,}0$,
-a dla mosiądzu $52{,}0$.
+(wartość testu $\le 0{,}9$) i~niezgodna ze wzorem~\eqref{eq:u_pret} (wartość testu
+$6{,}6$--$49{,}7$).
 
 Prędkości podane w~skrypcie porównano też z~prędkościami obliczonymi z~$E$ i~$\rho$ z~tej samej
 tabeli. Dla stali i~aluminium są one zgodne z~wzorem dla ośrodka~\eqref{eq:u_osr} (test $0{,}4$
@@ -627,7 +627,7 @@ od prędkości w~ośrodku ($(4424 \pm 177)$~m/s, test $3{,}3$).
 
 \subsection{Gęstość}
 
-Gęstość każdej próbki obliczono ze wzoru~\eqref{eq:rho}, z~niepewnością
+Gęstość każdej próbki obliczono ze wzoru~\eqref{eq:rho}, z~niepewnością:
 \begin{equation}
     \frac{u(\rho)}{\rho} = \sqrt{\left(\frac{u_m}{m}\right)^2 + \left(\frac{2u_d}{d}\right)^2
     + \left(\frac{u_l}{l}\right)^2}.
@@ -666,24 +666,24 @@ więcej niż średnia pozostałych trzech. Z~tego powodu średnia ważona miała
 $\chi^2 = 7{,}5$; $6{,}7$ i~$2{,}6$ przy 3 stopniach swobody, a jej niepewność
 (21, 19 i~7~kg/m$^3$) nie obejmowałaby rozrzutu między próbkami. Dlatego gęstość materiału
 obliczono jako średnią arytmetyczną $\bar\rho$ czterech próbek z~niepewnością równą
-odchyleniu standardowemu średniej,
+odchyleniu standardowemu średniej:
 \begin{equation}
     u(\bar\rho) = \sqrt{\frac{1}{n(n-1)}\sum_{i=1}^{n}\left(\rho_i - \bar\rho\right)^2}, \qquad n = 4,
     \label{eq:u_sr}
 \end{equation}
-otrzymując
+otrzymując:
 \begin{equation*}
     \rho_\text{mosiądz} = (8413 \pm 43)~\text{kg/m}^3, \qquad
     \rho_\text{stal} = (7840 \pm 39)~\text{kg/m}^3, \qquad
     \rho_\text{Al} = (2802 \pm 9)~\text{kg/m}^3.
 \end{equation*}
-Wartości te są większe od wartości ze skryptu~\cite{skrypt} o~3,9; 0,5 i~3,8\,\%; test
+Wartości te są większe od wartości ze skryptu~\cite{skrypt} o~3,9; 0,5 i~3,8\,\%; wartość testu
 zgodności wynosi $4{,}8$ dla mosiądzu, $0{,}6$ dla stali i~$2{,}0$ dla aluminium.
 
 \subsection{Moduł podłużny i~moduł Younga}
 
 Moduł podłużny obliczono ze wzoru~\eqref{eq:M}, a moduł Younga ze wzoru~\eqref{eq:E},
-z~niepewnościami
+z~niepewnościami:
 \begin{equation}
     \frac{u(M)}{M} = \sqrt{\left(\frac{u(\bar\rho)}{\bar\rho}\right)^2 + \left(\frac{2\,u(\bar v)}{\bar v}\right)^2},
     \qquad
@@ -727,20 +727,22 @@ Wyznaczone prędkości fali podłużnej wynoszą $(4437 \pm 11)$~m/s dla mosiąd
 $(5932 \pm 17)$~m/s dla stali i~$(6390 \pm 23)$~m/s dla aluminium. Wszystkie trzy są zgodne
 z~prędkością fali w~ośrodku o~dużych rozmiarach poprzecznych, wzór~\eqref{eq:u_osr}
 (test $0{,}1$; $0{,}5$ i~$0{,}9$), a niezgodne ze wzorem dla cienkiego pręta (test
-$6{,}6$--$49{,}7$). Brak zależności prędkości od średnicy próbki (19--25~mm) jest zgodny
-z~modelem ośrodka nieograniczonego, ale go nie rozstrzyga, bo obie średnice są wielokrotnie
-większe od długości fali; głównym argumentem pozostaje porównanie ze wzorami~\eqref{eq:u_pret}
-i~\eqref{eq:u_osr}. Wynik dla stali jest
+$6{,}6$--$49{,}7$). Tego należało oczekiwać: grubość próbek (10--30~mm) jest tego samego rzędu
+co ich średnica (19--25~mm), a obie są wielokrotnie większe od długości fali, więc próbki nie są
+silnie wydłużonymi prętami, do których stosuje się wzór~\eqref{eq:u_pret}. Zgodny z~tym jest
+brak zależności prędkości od średnicy próbki. Wynik dla stali jest
 zgodny z~wartością ze skryptu ($0{,}3$) i~z~literaturą ($0{,}4$~\cite{sound}).
 
-Wynik dla mosiądzu nie jest zgodny z~wartością ze skryptu, 3830~m/s (test $52{,}0$). Przyczyną
-jest sama wartość tablicowa: tabela skryptu jest wewnętrznie niespójna. Dla stali i~aluminium
-podane prędkości odpowiadają fali w~ośrodku, obliczonej z~$E$ i~$\rho$ z~tej samej tabeli,
-natomiast 3830~m/s dla mosiądzu nie odpowiada ani fali w~ośrodku ($4424 \pm 177$~m/s),
-ani w~pręcie (3566~m/s). Zmierzona prędkość jest zgodna z~prędkością w~ośrodku obliczoną
-z~$E$, $\rho$ i~$\nu$ mosiądzu (test $0{,}1$).
+Wynik dla mosiądzu nie jest zgodny z~wartością ze skryptu, 3830~m/s (wartość testu $52{,}0$),
+ani z~wartością literaturową dla ośrodka, 4700~m/s ($22{,}6$~\cite{sound}). Przyczyną jest
+nieznany skład stopu: mosiądz to rodzina stopów miedzi z~cynkiem o~zawartości cynku zwykle
+10--45\,\% masy, a ich gęstość i~parametry sprężyste zależą od składu. Same wartości tablicowe
+3830 i~4700~m/s różnią się o~23\,\%, a zmierzona gęstość próbek, $(8413 \pm 43)$~kg/m$^3$,
+jest o~3,9\,\% większa od gęstości ze skryptu (podsekcja~\ref{sec:wn_gestosc}), więc próbki
+wykonano z~innego stopu niż ten, którego dotyczy wartość ze skryptu. Zmierzona prędkość jest
+zgodna z~prędkością w~ośrodku obliczoną z~$E$, $\rho$ i~$\nu$ mosiądzu ($0{,}1$).
 
-Wynik dla aluminium różni się od wartości ze skryptu, 6320~m/s, o~1,1\,\% (test $3{,}0$).
+Wynik dla aluminium różni się od wartości ze skryptu, 6320~m/s, o~1,1\,\% (wartość testu $3{,}0$).
 Prawdopodobną przyczyną jest inny materiał: zmierzona gęstość próbek, $(2802 \pm 9)$~kg/m$^3$, jest
 o~3,8\,\% większa od gęstości czystego aluminium i~odpowiada stopom aluminium
 ($2770$--$2830$~kg/m$^3$~\cite{density}), a prędkość dźwięku zależy od stopu. Wynik jest
@@ -755,6 +757,7 @@ lub przeskakuje o~okres fali nośnej (rzędu 0,2--0,5~µs przy częstotliwościa
 megahercowych). Odczyt tego samego przejścia przez zero we wszystkich echach usunąłby ten efekt.
 
 \subsection{Gęstość}
+\label{sec:wn_gestosc}
 
 Wyznaczone gęstości wynoszą $(8413 \pm 43)$~kg/m$^3$ dla mosiądzu, $(7840 \pm 39)$~kg/m$^3$
 dla stali i~$(2802 \pm 9)$~kg/m$^3$ dla aluminium. Gęstości stali i~aluminium są zgodne

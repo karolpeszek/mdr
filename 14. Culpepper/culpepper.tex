@@ -1,0 +1,661 @@
+\documentclass[12pt, a4paper]{article}
+
+% --- Pakiety ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[polish]{babel}
+\usepackage{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{siunitx}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{float}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{fancyhdr}
+
+% --- Marginesy ---
+\geometry{
+    top=2.5cm,
+    bottom=2.5cm,
+    left=2.5cm,
+    right=2.5cm,
+    footskip=2cm
+}
+
+% --- Stopka ---
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\fancyfoot[R]{\includegraphics[height=0.8cm]{lumon.pdf}}
+
+% --- Konfiguracja siunitx ---
+\sisetup{
+    output-decimal-marker = {,},
+    separate-uncertainty = true
+}
+
+% --- Dane raportu ---
+\newcommand{\tytul}{Pomiar prędkości dźwięku w~cieczy metodą optyczną}
+\newcommand{\codeword}{Culpepper}
+\newcommand{\nrCwiczenia}{O22}
+\newcommand{\autor}{Karol Peszek}
+\newcommand{\nrGrupy}{A}
+\newcommand{\dataWykonania}{17 listopada 2026}
+
+% --- Tytuł dokumentu ---
+\title{
+    \large I Pracownia Fizyczna \\[0.5em]
+    \textbf{Ćwiczenie \nrCwiczenia} \\[0.3em]
+    \LARGE \tytul\space''\codeword''
+}
+\author{
+    \autor\\
+     Grupa \nrGrupy}
+\date{
+    Data wykonania pomiarów: \dataWykonania\\
+}
+
+% =============================================
+\begin{document}
+\setlength{\emergencystretch}{1.5em}
+% =============================================
+
+\maketitle
+\thispagestyle{empty}
+\newpage
+
+% -------------------------------------------
+\section{Cel ćwiczenia}
+% -------------------------------------------
+
+W~niniejszej pracy wyznaczono prędkość dźwięku w~alkoholu propylowym metodą optyczną,
+wykorzystującą obraz cieniowy ultradźwiękowej fali stojącej. Dla siedmiu częstotliwości
+z~zakresu \SIrange{914}{1142}{\kilo\hertz} zmierzono położenia reflektora, przy których
+na ekranie pojawiał się ostry obraz prążków. Z~dopasowania prostej do tych położeń
+wyznaczono długość fali dźwiękowej dla każdej częstotliwości, a~z~zależności
+częstotliwości od odwrotności długości fali --- prędkość dźwięku. Wynik porównano
+z~wartościami literaturowymi.
+
+
+% -------------------------------------------
+\section{Wstęp teoretyczny}
+% -------------------------------------------
+
+\subsection{Ultradźwięki w~cieczy}
+
+Ultradźwiękami nazywa się fale dźwiękowe o~częstotliwościach od ok.~\SI{20}{\kilo\hertz}
+do ok.~\SI{20}{\mega\hertz}, czyli powyżej progu słyszalności~\cite{skrypt}. W~cieczy,
+która nie przenosi naprężeń ścinających, dźwięk rozchodzi się wyłącznie jako fala
+\emph{podłużna} --- cząsteczki ośrodka drgają wzdłuż kierunku propagacji, a fala
+ma postać naprzemiennych obszarów zagęszczeń i~rozrzedzeń.
+
+Prędkość rozchodzenia się fali $v$, jej długość $\lambda$ i~częstotliwość $\nu$
+wiąże zależność~\cite{skrypt}:
+\begin{equation}
+    v = \nu\lambda.
+    \label{eq:v}
+\end{equation}
+Częstotliwość fali jest narzucona przez źródło (tu: głowicę ultradźwiękową zasilaną
+z~generatora), a prędkość zależy od własności ośrodka, więc pomiar $\lambda$ przy znanym
+$\nu$ wyznacza prędkość dźwięku w~cieczy. W~skrypcie prędkość oznaczono literą $u$;
+w~niniejszej pracy przyjęto $v$, ponieważ symbol $u$ oznacza niepewność.
+
+\subsection{Fala stojąca}
+
+Dwie fale o~równych amplitudach $A$ i~częstotliwościach, biegnące wzdłuż osi $x$
+w~przeciwnych kierunkach, można zapisać jako~\cite{skrypt}:
+\begin{align}
+    y_1 &= A\cos(\omega t - kx), \label{eq:y1} \\
+    y_2 &= A\cos(\omega t + kx), \label{eq:y2}
+\end{align}
+gdzie $\omega = 2\pi\nu$ --- częstość kołowa, $k = 2\pi/\lambda$ --- liczba falowa.
+Fala~\eqref{eq:y1} biegnie w~prawo, a~fala~\eqref{eq:y2} w~lewo. Ich złożenie ma
+postać~\cite{skrypt}:
+\begin{equation}
+    y = y_1 + y_2 = 2A\cos\!\left(\frac{2\pi x}{\lambda}\right)\cos(2\pi\nu t).
+    \label{eq:standing}
+\end{equation}
+Jest to \emph{fala stojąca}: każdy punkt ośrodka drga z~częstotliwością $\nu$,
+ale z~amplitudą zależną od położenia:
+\begin{equation}
+    A(x) = 2A\cos\!\left(\frac{2\pi x}{\lambda}\right).
+    \label{eq:amplitude}
+\end{equation}
+Punkty, w~których $A(x) = 0$, to \emph{węzły}, a~punkty o~maksymalnej amplitudzie
+$|A(x)| = 2A$ to \emph{strzałki}. Ich położenia wynoszą~\cite{skrypt}:
+\begin{equation}
+    x_\text{w} = (2n+1)\frac{\lambda}{4}, \qquad x_\text{s} = n\frac{\lambda}{2},
+    \qquad n = 0, 1, 2, \ldots
+    \label{eq:nodes}
+\end{equation}
+Kolejne węzły (i~kolejne strzałki) są więc oddalone od siebie o~$\lambda/2$.
+Węzły i~strzałki nie zmieniają położenia w~czasie, więc rozkład zagęszczeń ośrodka
+w~fali stojącej jest stacjonarny.
+
+\subsection{Fala stojąca w~naczyniu z~reflektorem}
+
+Falę stojącą wytwarza się w~zbiorniku z~cieczą, w~którym na jednym końcu znajduje się
+źródło fali, a~na drugim --- powierzchnia odbijająca (reflektor). Fala wysyłana przez
+źródło nakłada się na falę odbitą od reflektora. Fala stojąca powstaje tylko wtedy, gdy
+odległość $L$ między źródłem a~reflektorem jest całkowitą wielokrotnością połowy długości
+fali~\cite{skrypt}:
+\begin{equation}
+    L = n\frac{\lambda}{2}, \qquad n = 1, 2, 3, \ldots
+    \label{eq:resonance}
+\end{equation}
+Przy przesuwaniu reflektora fala stojąca pojawia się więc periodycznie, a~kolejne
+położenia reflektora, w~których ją obserwuje się, różnią się o~\cite{skrypt}:
+\begin{equation}
+    \Delta z = \frac{\lambda}{2}.
+    \label{eq:dz}
+\end{equation}
+
+\subsection{Obraz cieniowy fali stojącej}
+
+Fala dźwiękowa w~cieczy jest niewidoczna, ale można ją uwidocznić optycznie.
+W~fali stojącej gęstość cieczy jest okresowo zmodulowana wzdłuż kierunku propagacji
+dźwięku. Amplituda zmian gęstości zależy od położenia jak $|A(x)|$ we wzorze~\eqref{eq:amplitude},
+więc uśredniony w~czasie obraz zagęszczeń ma okres przestrzenny $\lambda/2$, równy odległości
+między sąsiednimi węzłami. Współczynnik załamania cieczy
+rośnie z~gęstością, więc naczynie z~falą stojącą działa na światło jak warstwy o~różnym
+współczynniku załamania. Równoległa wiązka światła przechodząca przez ciecz prostopadle
+do kierunku propagacji dźwięku jest w~tych warstwach różnie odchylana~\cite{skrypt}.
+Po zogniskowaniu wiązki na ekranie widać układ poziomych, jasnych i~ciemnych prążków
+--- \emph{obraz cieniowy} (smugowy) fali stojącej. Do oświetlenia używa się lasera,
+ponieważ po przejściu przez lunetę daje równoległą (skolimowaną) i~monochromatyczną wiązkę:
+wszystkie promienie padają na warstwy cieczy pod tym samym kątem i~są odchylane jednakowo. Ostry, stabilny obraz
+prążków pojawia się tylko wtedy, gdy spełniony jest warunek~\eqref{eq:resonance}.
+Schemat układu, w~którym wykorzystuje się to zjawisko, przedstawiono na
+Rysunku~\ref{fig:schema}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.82\textwidth]{schema.pdf}
+    \caption{Schemat układu do obserwacji obrazu cieniowego fali stojącej. Głowica
+             ultradźwiękowa stanowi dno naczynia z~cieczą, a~reflektor jest przesuwany
+             śrubą mikrometryczną. Źródło:~\cite{skrypt}.}\label{fig:schema}
+\end{figure}
+
+\subsection{Wyznaczanie długości fali i~prędkości dźwięku}
+
+Jeśli kolejne położenia reflektora, przy których obserwuje się ostry obraz cieniowy,
+ponumeruje się liczbami $n = 1, 2, 3, \ldots$, to zgodnie ze wzorem~\eqref{eq:dz}
+położenie śruby mikrometrycznej $z$ zależy liniowo od $n$~\cite{skrypt}:
+\begin{equation}
+    z = an + b,
+    \label{eq:zn}
+\end{equation}
+gdzie $a$ --- współczynnik kierunkowy, równy przesunięciu reflektora między kolejnymi
+obrazami, $b$ --- wyraz wolny, zależny od położenia zera skali śruby. Ponieważ
+$|\Delta z| = |a|$ dla $\Delta n = 1$, długość fali wynosi:
+\begin{equation}
+    \lambda = 2|a|.
+    \label{eq:lambda}
+\end{equation}
+Znak $a$ zależy tylko od kierunku przesuwania reflektora.
+
+Wyznaczając $\lambda$ dla kilku częstotliwości $\nu$ i~korzystając ze wzoru~\eqref{eq:v},
+prędkość dźwięku otrzymuje się z~dopasowania zależności liniowej~\cite{skrypt}:
+\begin{equation}
+    \nu = v\cdot\frac{1}{\lambda} + c,
+    \label{eq:nu_fit}
+\end{equation}
+gdzie $v$ --- prędkość dźwięku w~cieczy, $c$ --- wyraz wolny. Ze wzoru~\eqref{eq:v}
+wynika $c = 0$, więc modelem fizycznym jest:
+\begin{equation}
+    \nu = v\cdot\frac{1}{\lambda}.
+    \label{eq:nu_fit0}
+\end{equation}
+Skrypt zaleca dopasowanie z~wyrazem wolnym, uzasadniając to niepewnościami $\nu$
+i~$\lambda$~\cite{skrypt}. Niepewności przypadkowe mają jednak średnią zero i~nie
+tworzą wyrazu wolnego. Wyraz $c$ ma sens jako test na \emph{addytywny} efekt
+systematyczny, np.\ stałe przesunięcie częstotliwości albo poprawkę dodawaną do
+$1/\lambda$. Błąd skali śruby mikrometrycznej jest efektem \emph{multiplikatywnym}:
+mnoży wszystkie $\lambda$ przez ten sam czynnik, zmienia więc nachylenie $v$, a~nie $c$,
+i~tego testu nie wykrywa.
+
+\subsection{Wartości literaturowe}
+
+W~polskiej nomenklaturze ,,alkohol propylowy'' to propan-1-ol (1-propanol), a~propan-2-ol
+(2-propanol) nazywa się alkoholem izopropylowym. Prędkość dźwięku w~obu cieczach
+zmierzyli Javed i~in.~\cite{javed} metodą impulsowo-echową z~niepewnością rozszerzoną
+poniżej \SI{1}{\meter\per\second}. W~temperaturze $T_0 \approx \SI{300}{\kelvin}$
+i~ciśnieniu ok.~\SI{0.1}{\mega\pascal} wynosi ona~\cite{javed}:
+\begin{align}
+    v^{(1)}(\SI{299.97}{\kelvin}) &= \SI{1199.6}{\meter\per\second} \quad \text{(1-propanol)}, \label{eq:vlit1} \\
+    v^{(2)}(\SI{299.79}{\kelvin}) &= \SI{1132.8}{\meter\per\second} \quad \text{(2-propanol)}. \label{eq:vlit2}
+\end{align}
+Prędkość dźwięku w~cieczach maleje ze wzrostem temperatury. Współczynnik temperaturowy
+w~\SI{300}{\kelvin} obliczono jako średnią ilorazów różnicowych między izotermami
+\SIlist{250;300;350}{\kelvin} z~tej samej pracy:
+$\mathrm{d}v/\mathrm{d}T = \SI{-3.5}{\meter\per\second\per\kelvin}$ dla 1-propanolu
+i~$\SI{-3.7}{\meter\per\second\per\kelvin}$ dla 2-propanolu. Wartość w~temperaturze $T$
+oblicza się z~przybliżenia liniowego:
+\begin{equation}
+    v_\text{lit}(T) = v(T_0) + \frac{\mathrm{d}v}{\mathrm{d}T}\,(T - T_0).
+    \label{eq:vlitT}
+\end{equation}
+Dla \SI{20}{\celsius} daje to \SI{1224}{\meter\per\second} (1-propanol)
+i~\SI{1157}{\meter\per\second} (2-propanol), a~dla \SI{25}{\celsius} odpowiednio
+\SI{1206}{\meter\per\second} i~\SI{1139}{\meter\per\second}.
+
+
+% -------------------------------------------
+\section{Opis układu pomiarowego}
+% -------------------------------------------
+
+Schemat układu przedstawiono na Rysunku~\ref{fig:schema}, a~jego zdjęcie na
+Rysunku~\ref{fig:uklad}. Laser, luneta, naczynie z~cieczą, soczewka i~ekran są ustawione
+współosiowo na ławie optycznej. Wiązka lasera po przejściu przez lunetę staje się
+równoległa i~oświetla naczynie z~alkoholem propylowym. Dno naczynia stanowi głowica
+ultradźwiękowa zasilana z~generatora wysokiej częstotliwości. Od góry do cieczy wprowadza
+się metalową tarczę (reflektor) zamocowaną do śruby mikrometrycznej, co pozwala zmieniać
+odległość między głowicą a~reflektorem. Światło po przejściu przez ciecz jest skupiane
+soczewką na ekranie~\cite{skrypt}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.72\textwidth]{schema.jpg}
+    \caption{Układ pomiarowy na ławie optycznej (od lewej): laser, luneta, naczynie
+             z~alkoholem propylowym ze śrubą mikrometryczną i~reflektorem, soczewka,
+             ekran; z~prawej oscyloskop.}\label{fig:uklad}
+\end{figure}
+
+Wykorzystano:
+\begin{itemize}
+    \item laser He-Ne z~zasilaczem;
+    \item lunetę formującą równoległą wiązkę światła;
+    \item prostopadłościenne naczynie z~alkoholem propylowym, którego dno stanowi
+          głowica ultradźwiękowa;
+    \item generator wysokiej częstotliwości zasilający głowicę;
+    \item oscyloskop cyfrowy Keysight EDUX1002A, na którym obserwowano sygnał z~generatora
+          i~mierzono kursorami jego okres $T$; częstotliwość obliczano jako $\nu = 1/T$;
+    \item reflektor zamocowany do śruby mikrometrycznej o~rozdzielczości \SI{0.01}{\milli\meter};
+    \item soczewkę skupiającą;
+    \item ekran.
+\end{itemize}
+
+% -------------------------------------------
+\section{Procedura pomiarowa}
+% -------------------------------------------
+
+Laser, lunetę, naczynie, soczewkę i~ekran ustawiono współosiowo na ławie optycznej.
+Naczynie napełniono alkoholem propylowym, włączono laser i~generator, a~reflektor
+zanurzono w~cieczy za pomocą śruby mikrometrycznej.
+
+Częstotliwość sygnału generatora wyznaczano z~oscyloskopu. Przebieg nie był idealną
+sinusoidą, ale był okresowy i~miał wyraźne punkty charakterystyczne (ostre maksima).
+Kursorami oscyloskopu mierzono odstęp czasu $T$ między odpowiadającymi sobie punktami
+dwóch kolejnych okresów i~obliczano częstotliwość $\nu = 1/T$.
+
+\subsection{Wyznaczenie niepewności pomiarowych}
+
+Niepewności częstotliwości i~położenia reflektora wyznaczono z~powtarzalności pomiaru.
+Na generatorze ustawiono częstotliwość ok.~\SI{913.6}{\kilo\hertz} i~przesuwano reflektor
+do chwili pojawienia się na ekranie ostrego, stabilnego obrazu poziomych prążków. Następnie
+zmierzono kursorami okres sygnału i~odczytano położenie śruby mikrometrycznej $z$.
+Pomiar powtórzono trzy razy niezależnie. Za każdym razem od nowa mierzono okres
+i~od nowa ustawiano reflektor na ten sam obraz cieniowy. Z~rozrzutu trzech wartości
+częstotliwości wyznaczono niepewność $u_\nu$, a~z~rozrzutu trzech położeń --- niepewność
+$u_z$. Obie przyjęto dla wszystkich dalszych pomiarów.
+
+\subsection{Położenia reflektora dla różnych częstotliwości}
+
+Ustawiono częstotliwość generatora i~zmierzono okres sygnału. Przesuwając reflektor
+w~jednym kierunku (wskazanie śruby malało), odszukiwano kolejne położenia, w~których na ekranie pojawiał się ostry
+obraz prążków, i~po ustabilizowaniu się obrazu odczytywano położenie śruby $z_n$.
+Dla każdej częstotliwości zapisano siedem kolejnych położeń ($n = 1, \ldots, 7$).
+Pomiar wykonano dla siedmiu częstotliwości z~zakresu
+\SIrange{914}{1142}{\kilo\hertz}.
+
+
+
+% -------------------------------------------
+\section{Wyniki pomiarów}
+% -------------------------------------------
+
+We wszystkich pomiarach przyjęto niepewność częstotliwości $u_\nu = \SI{0.3}{\kilo\hertz}$
+i~niepewność położenia śruby mikrometrycznej $u_z = \SI{0.06}{\milli\meter}$, wyznaczone
+w~podsekcji~\ref{sec:wyn_niep}. Częstotliwość obliczano jako $\nu = 1/T$ ze zmierzonego okresu $T$.
+
+\subsection{Wyznaczenie niepewności pomiarowych}\label{sec:wyn_niep}
+
+Wyniki trzech niezależnych pomiarów okresu sygnału i~położenia reflektora dla tego samego
+obrazu cieniowego zestawiono w~Tabeli~\ref{tab:repeat}.
+
+\begin{table}[H]
+    \centering
+    \caption{Trzy niezależne pomiary okresu sygnału $T$, częstotliwości $\nu = 1/T$
+             i~położenia śruby mikrometrycznej $z$ dla tego samego obrazu cieniowego.}
+    \label{tab:repeat}
+    \begin{tabular}{c S[table-format=1.4] S[table-format=3.2] S[table-format=2.2]}
+        \toprule
+        {nr pomiaru} & {$T$ [\si{\micro\second}]} & {$\nu$ [kHz]} & {$z$ [mm]} \\
+        \midrule
+        1 & 1.0949 & 913.33 & 16.86 \\
+        2 & 1.0941 & 913.99 & 16.97 \\
+        3 & 1.0946 & 913.58 & 16.96 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Za niepewność pojedynczego pomiaru przyjęto odchylenie standardowe serii $N = 3$ pomiarów:
+\begin{equation}
+    \sigma(x) = \sqrt{\frac{1}{N-1}\sum_{i=1}^{N}\left(x_i - \bar{x}\right)^2},
+    \label{eq:sigma}
+\end{equation}
+gdzie $\bar{x}$ --- średnia arytmetyczna. Otrzymano $u_\nu = \sigma(\nu) = \SI{0.3}{\kilo\hertz}$
+oraz $u_z = \sigma(z) = \SI{0.06}{\milli\meter}$. Każdy z~dalszych punktów jest pojedynczym
+pomiarem, więc niepewności nie dzielono przez $\sqrt{N}$. Odchylenie standardowe z~$N = 3$
+pomiarów ma niepewność względną ${\approx}1/\sqrt{2(N-1)} = 50\,\%$; wartość $u_z$ sprawdzono
+niezależnie w~podsekcji~\ref{sec:opr_lambda}.
+
+\subsection{Położenia reflektora dla różnych częstotliwości}
+
+Położenia śruby mikrometrycznej $z_n$, przy których obserwowano kolejne ostre obrazy
+cieniowe, zestawiono w~Tabeli~\ref{tab:raw} i~przedstawiono na Rysunku~\ref{fig:raw}.
+Częstotliwość mierzono raz na serię, przed odczytem położeń.
+
+\begin{table}[H]
+    \centering
+    \caption{Położenia śruby mikrometrycznej $z_n$ dla kolejnych obrazów cieniowych
+             $n = 1, \ldots, 7$ przy siedmiu częstotliwościach sygnału. Niepewności:
+             $u_\nu = \SI{0.3}{\kilo\hertz}$, $u_z = \SI{0.06}{\milli\meter}$.}
+    \label{tab:raw}
+    \footnotesize
+    \begin{tabular}{S[table-format=1.4] S[table-format=4.1] *{7}{S[table-format=2.2]}}
+        \toprule
+        {$T$ [\si{\micro\second}]} & {$\nu$ [kHz]} & {$z_1$ [mm]} & {$z_2$ [mm]} & {$z_3$ [mm]}
+            & {$z_4$ [mm]} & {$z_5$ [mm]} & {$z_6$ [mm]} & {$z_7$ [mm]} \\
+        \midrule
+        1.0935 & 914.5  & 16.16 & 15.59 & 14.89 & 14.25 & 13.66 & 13.02 & 12.49 \\
+        1.0764 & 929.0  & 15.37 & 14.70 & 14.18 & 13.58 & 12.99 & 12.22 & 11.69 \\
+        1.0298 & 971.1  & 15.43 & 14.98 & 14.31 & 13.66 & 13.10 & 12.54 & 11.89 \\
+        1.0046 & 995.4  & 15.69 & 15.14 & 14.57 & 13.97 & 13.38 & 12.84 & 12.39 \\
+        0.9605 & 1041.1 & 17.02 & 16.51 & 15.95 & 15.45 & 14.92 & 14.34 & 13.57 \\
+        0.9278 & 1077.8 & 16.13 & 15.57 & 15.04 & 14.47 & 13.98 & 13.57 & 12.98 \\
+        0.8756 & 1142.1 & 17.03 & 16.51 & 16.06 & 15.56 & 15.06 & 14.57 & 14.07 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.82\textwidth]{fringe_raw.pdf}
+    \caption{Położenie śruby mikrometrycznej $z$ w~funkcji numeru obrazu cieniowego $n$
+             dla siedmiu częstotliwości sygnału. Słupki błędów odpowiadają niepewności
+             $u_z = \SI{0.06}{\milli\meter}$.}\label{fig:raw}
+\end{figure}
+
+
+% -------------------------------------------
+\section{Opracowanie wyników}
+% -------------------------------------------
+
+\subsection{Położenia reflektora dla różnych częstotliwości}\label{sec:opr_lambda}
+
+Do położeń $z_n$ dla każdej częstotliwości dopasowano prostą~\eqref{eq:zn} metodą
+najmniejszych kwadratów ważonych (\texttt{scipy.optimize.curve\_fit} z~\texttt{sigma}~$= u_z$
+i~\texttt{absolute\_sigma=True}). Niepewności parametrów obliczono z~macierzy kowariancji
+$C$ dopasowania: $u_a = \sqrt{C_{11}}$, $u_b = \sqrt{C_{22}}$. Zgodność rozrzutu punktów
+z~przyjętą niepewnością $u_z$ sprawdzono, obliczając zredukowane $\chi^2$:
+\begin{equation}
+    \frac{\chi^2}{k} = \frac{1}{k}\sum_{n=1}^{7}\left(\frac{z_n - (an + b)}{u_z}\right)^2,
+    \label{eq:chi2}
+\end{equation}
+gdzie $k = 7 - 2 = 5$ --- liczba stopni swobody. Długość fali obliczono ze
+wzoru~\eqref{eq:lambda}. Ponieważ $a < 0$, $\lambda = -2a$ i~$\partial\lambda/\partial a = -2$,
+więc z~prawa propagacji niepewności:
+\begin{equation}
+    u(\lambda) = \left|\frac{\partial\lambda}{\partial a}\right| u_a = |-2|\,u_a = 2u_a.
+    \label{eq:u_lambda}
+\end{equation}
+Na potrzeby dopasowania w~podsekcji~\ref{sec:opr_v} obliczono też odwrotność długości fali.
+Ponieważ $\partial(1/\lambda)/\partial\lambda = -1/\lambda^2$, jej niepewność wynosi:
+\begin{equation}
+    u\!\left(\frac{1}{\lambda}\right) = \left|-\frac{1}{\lambda^2}\right| u(\lambda)
+    = \frac{u(\lambda)}{\lambda^2}.
+    \label{eq:u_inv_lambda}
+\end{equation}
+Parametry dopasowania i~wyznaczone długości fali zestawiono w~Tabeli~\ref{tab:fit_z},
+a~dopasowane proste przedstawiono na Rysunku~\ref{fig:fit_z}.
+
+\begin{table}[H]
+    \centering
+    \caption{Parametry prostych $z = an + b$ dopasowanych dla każdej częstotliwości $\nu$,
+             zredukowane $\chi^2/k$ ($k = 5$), długość fali $\lambda = 2|a|$ i~jej odwrotność.
+             Niepewność częstotliwości $u_\nu = \SI{0.3}{\kilo\hertz}$.}
+    \label{tab:fit_z}
+    \footnotesize
+    \begin{tabular}{S[table-format=4.1]
+                    S[table-format=-1.3]@{\,$\pm$\,}S[table-format=1.3]
+                    S[table-format=2.2]@{\,$\pm$\,}S[table-format=1.2]
+                    S[table-format=1.2]
+                    S[table-format=1.3]@{\,$\pm$\,}S[table-format=1.3]
+                    S[table-format=1.3]@{\,$\pm$\,}S[table-format=1.3]}
+        \toprule
+        {$\nu$ [kHz]} & \multicolumn{2}{c}{$a$ [mm]} & \multicolumn{2}{c}{$b$ [mm]}
+            & {$\chi^2/k$} & \multicolumn{2}{c}{$\lambda$ [mm]}
+            & \multicolumn{2}{c}{$1/\lambda$ [mm$^{-1}$]} \\
+        \midrule
+        914.5  & -0.621 & 0.012 & 16.78 & 0.05 & 0.55 & 1.241 & 0.023 & 0.806 & 0.015 \\
+        929.0  & -0.614 & 0.012 & 15.99 & 0.05 & 1.04 & 1.228 & 0.023 & 0.814 & 0.015 \\
+        971.1  & -0.597 & 0.012 & 16.09 & 0.05 & 0.78 & 1.194 & 0.023 & 0.838 & 0.016 \\
+        995.4  & -0.560 & 0.012 & 16.24 & 0.05 & 0.62 & 1.121 & 0.023 & 0.892 & 0.018 \\
+        1041.1 & -0.561 & 0.012 & 17.64 & 0.05 & 2.08 & 1.123 & 0.023 & 0.891 & 0.018 \\
+        1077.8 & -0.518 & 0.012 & 16.61 & 0.05 & 0.67 & 1.036 & 0.023 & 0.965 & 0.021 \\
+        1142.1 & -0.491 & 0.012 & 17.52 & 0.05 & 0.06 & 0.983 & 0.023 & 1.017 & 0.024 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.72\textwidth]{fringe_fit.pdf}
+    \caption{Położenie śruby mikrometrycznej $z$ w~funkcji numeru obrazu cieniowego $n$
+             z~prostymi $z = an + b$ dopasowanymi osobno dla każdej częstotliwości.
+             Słupki błędów odpowiadają niepewności $u_z = \SI{0.06}{\milli\meter}$.}\label{fig:fit_z}
+\end{figure}
+
+Niepewności $u_a$ i~$u_b$ są jednakowe dla wszystkich częstotliwości, ponieważ zależą tylko
+od wartości $n$ i~od $u_z$, które były takie same w~każdej serii. Długość fali maleje
+z~\SI{1.241}{\milli\meter} do \SI{0.983}{\milli\meter} przy wzroście częstotliwości
+z~\SI{914}{\kilo\hertz} do \SI{1142}{\kilo\hertz}, zgodnie ze wzorem~\eqref{eq:v}.
+
+\paragraph{Sprawdzenie $u_z$.} Łączne $\chi^2$ wszystkich siedmiu dopasowań ($k = 35$)
+wynosi $\chi^2/k = 0{,}83$. Daje to niezależną od trzech powtórzeń estymatę rozrzutu
+$s_z = u_z\sqrt{\chi^2/k} = \SI{0.055}{\milli\meter}$, z~niepewnością względną
+${\approx}1/\sqrt{2k} \approx 12\,\%$. Jest ona zgodna z~$u_z = \SI{0.061}{\milli\meter}$,
+więc przyjęta niepewność położenia jest poprawna mimo małej liczby powtórzeń.
+
+\paragraph{Nietypowe serie i~punkty.} Dwie serie wyróżniają się wartością $\chi^2$:
+\begin{itemize}
+    \item \SI{1142.1}{\kilo\hertz}: $\chi^2/k = 0{,}06$. Prawdopodobieństwo uzyskania tak
+          małej wartości przy $k = 5$ wynosi $P(\chi^2 \le 0{,}28) \approx 0{,}2\,\%$.
+          Rozstęp sześciu odstępów $\Delta z$ wynosi \SI{0.07}{\milli\meter}. Odchylenie
+          standardowe różnicy dwóch odczytów to $\sigma(\Delta z) = \sqrt{2}\,u_z \approx
+          \SI{0.086}{\milli\meter}$, a~oczekiwany rozstęp sześciu wartości z~rozkładu normalnego
+          wynosi ${\approx}2{,}5\,\sigma(\Delta z) \approx \SI{0.22}{\milli\meter}$, ponad
+          trzy razy więcej niż zaobserwowany. Może to oznaczać, że przy odczycie
+          tej serii sugerowano się oczekiwanym odstępem od poprzedniego położenia.
+    \item \SI{1041.1}{\kilo\hertz}: $\chi^2/k = 2{,}08$ ($P(\chi^2 \ge 10{,}4) \approx 6\,\%$).
+          Ostatni odstęp, $\Delta z = \SI{0.77}{\milli\meter}$, jest o~ok.~\SI{0.2}{\milli\meter}
+          większy od średniego (\SI{0.56}{\milli\meter}), a~reszta punktu $n = 7$ wynosi
+          $-2{,}3\,u_z$.
+\end{itemize}
+Podobny odstęp \SI{0.77}{\milli\meter} występuje w~serii \SI{929.0}{\kilo\hertz}
+(między $n = 5$ i~$n = 6$), a~w~serii \SI{1077.8}{\kilo\hertz} odstępy \SI{0.41}{\milli\meter}
+i~\SI{0.59}{\milli\meter} wokół $n = 6$. Pominięty obraz dałby skok ${\approx}2\cdot\lambda/2
+\approx \SI{1.1}{\milli\meter}$, więc te odstępy wskazują raczej na pojedyncze odczyty
+przesunięte o~ok.~\SI{0.2}{\milli\meter} ($3u_z$), a~nie na źle zidentyfikowany obraz.
+Po usunięciu tych trzech punktów prędkość dźwięku zmienia się o~\SI{-8}{\meter\per\second}
+(podsekcja~\ref{sec:opr_v}), czyli o~mniej niż jej niepewność. Punkty pozostawiono w~analizie.
+
+\subsection{Prędkość dźwięku}\label{sec:opr_v}
+
+Do punktów $(1/\lambda,\ \nu)$ dopasowano model fizyczny~\eqref{eq:nu_fit0}. Niepewności
+mają obie zmienne, więc zastosowano metodę wariancji efektywnej: każdy punkt otrzymał
+niepewność
+\begin{equation}
+    \sigma_i^2 = u_\nu^2 + v^2\,u^2\!\left(\frac{1}{\lambda_i}\right),
+    \label{eq:eff_var}
+\end{equation}
+a~dopasowanie (\texttt{curve\_fit}, \texttt{absolute\_sigma=True}) powtarzano, wstawiając
+do~\eqref{eq:eff_var} kolejne przybliżenie $v$, aż do zbieżności. Drugi składnik dominuje:
+udział $u_\nu^2$ w~$\sigma_i^2$ nie przekracza $0{,}05\,\%$, więc niepewność prędkości
+wynika z~niepewności $u_z$ położenia śruby. Przy $\nu$ w~kHz i~$\lambda$ w~mm prędkość $v$
+otrzymuje się bezpośrednio w~m/s. Otrzymano:
+\begin{equation}
+    v = \SI{1138}{\meter\per\second}, \qquad u_\text{stat}(v) = \SI{9}{\meter\per\second},
+    \label{eq:v_0}
+\end{equation}
+przy $\chi^2/k = 0{,}78$ ($k = 6$). Średnia ważona iloczynów $\nu_i\lambda_i$ daje tę samą
+wartość. Dopasowanie i~reszty przedstawiono na Rysunku~\ref{fig:fit_v}. Reszty nie wykazują
+trendu względem $1/\lambda$.
+
+\paragraph{Test wyrazu wolnego.} Jako test na addytywny efekt systematyczny dopasowano
+też model~\eqref{eq:nu_fit} z~wyrazem wolnym. Otrzymano $v = (1035 \pm 105)$~m/s
+i~$c = (90 \pm 92)$~kHz, przy $\chi^2/k = 0{,}94$ ($k = 5$). Wyraz wolny jest zgodny z~zerem
+($|c|/u_c \approx 0{,}98$), więc addytywnego efektu systematycznego nie wykryto.
+Niepewność $v$ w~tym modelu jest dwunastokrotnie większa, bo $1/\lambda$ zmienia się tylko
+w~przedziale $0{,}81$--$1{,}02$~mm$^{-1}$, daleko od zera, i~parametry są niemal całkowicie
+skorelowane: $\rho(v, c) = -0{,}997$.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.72\textwidth]{velocity_fit.pdf}
+    \caption{Góra: częstotliwość $\nu$ w~funkcji odwrotności długości fali $1/\lambda$
+             z~prostą modelu końcowego $\nu = v/\lambda$ (linia ciągła) i~prostą
+             $\nu = v/\lambda + c$ (linia przerywana), obie dopasowane metodą wariancji
+             efektywnej. Poziome słupki błędów odpowiadają niepewnościom $u(1/\lambda)$
+             z~Tabeli~\ref{tab:fit_z}; pionowe ($u_\nu = \SI{0.3}{\kilo\hertz}$) są mniejsze
+             od znaczników. Dół: reszty względem modelu końcowego ze słupkami $\sigma_i$
+             ze wzoru~\eqref{eq:eff_var}.}\label{fig:fit_v}
+\end{figure}
+
+\paragraph{Niepewności systematyczne.} Niepewność~\eqref{eq:v_0} jest statystyczna.
+Błąd skali śruby mikrometrycznej działa multiplikatywnie i~nie wpływa na $c$. Przyjęto,
+że na mierzonym odcinku $z_1 - z_7 \approx \SI{3.4}{\milli\meter}$ nie przekracza on jednej
+działki (\SI{0.01}{\milli\meter}), co daje $u_\text{skala} = v\cdot 0{,}01/3{,}4
+\approx \SI{3}{\meter\per\second}$. Łącznie:
+\begin{equation}
+    u(v) = \sqrt{u_\text{stat}^2 + u_\text{skala}^2} = \sqrt{8{,}7^2 + 3{,}4^2}~\si{\meter\per\second}
+    \approx \SI{9}{\meter\per\second}.
+    \label{eq:u_v_tot}
+\end{equation}
+Dryf generatora w~trakcie serii nie wpływa na wynik: nawet zmiana o~$3u_\nu = \SI{1}{\kilo\hertz}$
+to ${\approx}0{,}1\,\%$ częstotliwości, wobec ${\approx}0{,}8\,\%$ niepewności $v$.
+
+\paragraph{Porównanie z~literaturą.} Temperatury cieczy nie mierzono. Do porównania
+przyjęto temperaturę sali $T = (22 \pm 3)$~\si{\celsius}. Jest to założenie: przedział
+$\pm\SI{3}{\kelvin}$ obejmuje typowy zakres temperatur w~sali laboratoryjnej
+(ok.~\SIrange{19}{25}{\celsius}), a~ciecz nie była wyraźnie ogrzana przez głowicę
+(podsekcja~\ref{sec:wn_v}). Na tej podstawie obliczono wartości
+literaturowe ze wzoru~\eqref{eq:vlitT}. Niepewność temperatury przenosi się na wartość
+porównawczą jako $u_T = |\mathrm{d}v/\mathrm{d}T|\cdot\SI{3}{\kelvin} \approx \SI{11}{\meter\per\second}$.
+Kryterium zgodności ma postać:
+\begin{equation}
+    \frac{|v - v_\text{lit}(T)|}{\sqrt{u^2(v) + u_T^2}}
+    \label{eq:test}
+\end{equation}
+Jego wartości zestawiono w~Tabeli~\ref{tab:compare}.
+
+\begin{table}[H]
+    \centering
+    \caption{Porównanie wyznaczonej prędkości dźwięku $v = (1138 \pm 9)$~m/s z~wartościami
+             literaturowymi~\cite{javed} przeliczonymi do $T = (22 \pm 3)$~\si{\celsius}.
+             Różnice obliczono z~wartości niezaokrąglonych ($v = \SI{1138.4}{\meter\per\second}$,
+             $v_\text{lit} = \SI{1216.6}{\meter\per\second}$ i~\SI{1149.8}{\meter\per\second}).
+             Ostatnia kolumna: temperatura, w~której wartość literaturowa równałaby się
+             zmierzonej.}
+    \label{tab:compare}
+    \begin{tabular}{l S[table-format=4.0]@{\,$\pm$\,}S[table-format=2.0] S[table-format=-2.0] S[table-format=-1.1] S[table-format=1.1] S[table-format=2.0]}
+        \toprule
+        {ciecz} & \multicolumn{2}{c}{$v_\text{lit}$ [m/s]} & {$v - v_\text{lit}$ [m/s]}
+            & {różnica [\%]} & {test~\eqref{eq:test}} & {$T$ [\si{\celsius}]} \\
+        \midrule
+        1-propanol & 1217 & 11 & -78 & -6.4 & 5.5 & 44 \\
+        2-propanol & 1150 & 11 & -11 & -1.0 & 0.8 & 25 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Wynik nie jest zgodny z~wartością dla 1-propanolu (${\approx}5{,}5\sigma$ po uwzględnieniu
+niepewności systematycznych i~nieznanej temperatury). Jest zgodny z~wartością dla
+2-propanolu (${\approx}0{,}8\sigma$).
+
+
+% -------------------------------------------
+\section{Wnioski}
+% -------------------------------------------
+
+\subsection{Wyznaczenie niepewności pomiarowych}
+
+Z~trzech niezależnych pomiarów wyznaczono $u_z = \SI{0.06}{\milli\meter}$ i~$u_\nu = \SI{0.3}{\kilo\hertz}$.
+Niepewność położenia jest sześciokrotnie większa od rozdzielczości śruby
+(\SI{0.01}{\milli\meter}). Wynika to z~ustawiania reflektora na oko: obraz prążków był mało
+kontrastowy, a~śruba mikrometryczna przesuwała się skokowo, więc moment pojawienia się ostrego
+obrazu dało się wskazać tylko z~dokładnością kilku działek. Trzy powtórzenia wyznaczają
+$u_z$ tylko z~dokładnością ${\approx}50\,\%$, ale niezależna estymata z~reszt wszystkich
+dopasowań, $s_z = \SI{0.055}{\milli\meter}$ (${\approx}12\,\%$), jest z~nią zgodna.
+Niepewność częstotliwości jest pomijalna: odpowiada za mniej niż $0{,}05\,\%$ wariancji
+punktów w~dopasowaniu $\nu(1/\lambda)$.
+
+\subsection{Położenia reflektora dla różnych częstotliwości}
+
+Położenia kolejnych obrazów cieniowych układają się na prostych, co potwierdza, że obraz
+powtarza się przy przesunięciu reflektora o~stałą odległość $\lambda/2$, zgodnie ze
+wzorem~\eqref{eq:dz}. Wyznaczone długości fali maleją od $(1{,}241 \pm 0{,}023)$~mm przy
+\SI{914.5}{\kilo\hertz} do $(0{,}983 \pm 0{,}023)$~mm przy \SI{1142.1}{\kilo\hertz}.
+Seria \SI{1142.1}{\kilo\hertz} jest dopasowana podejrzanie dobrze
+($P(\chi^2 \le \chi^2_\text{obs}) \approx 0{,}2\,\%$), co może wskazywać, że jej odczyty nie były
+niezależne od oczekiwanego odstępu. Trzy odczyty w~innych seriach są przesunięte
+o~ok.~\SI{0.2}{\milli\meter}, ale zmieniają wynik końcowy tylko o~\SI{-8}{\meter\per\second}.
+
+\subsection{Prędkość dźwięku}\label{sec:wn_v}
+
+Prędkość dźwięku w~cieczy opisanej jako alkohol propylowy wynosi:
+\begin{equation*}
+    v = (1138 \pm 9)~\si{\meter\per\second},
+\end{equation*}
+gdzie niepewność łączna obejmuje niepewność statystyczną dopasowania
+(\SI{8.7}{\meter\per\second}) i~niepewność skali śruby (\SI{3.4}{\meter\per\second}).
+Model bez wyrazu wolnego przyjęto a~priori ze wzoru~\eqref{eq:v}. Dopasowanie z~wyrazem
+wolnym nie wykazało addytywnego efektu systematycznego ($|c|/u_c \approx 0{,}98$).
+
+Wynik nie jest zgodny z~wartością literaturową dla propan-1-olu, czyli cieczy, którą
+w~polskiej nomenklaturze oznacza nazwa ,,alkohol propylowy'': różnica wynosi
+\SI{-78}{\meter\per\second}, ${\approx}5{,}5\sigma$, już po uwzględnieniu skali śruby
+i~nieznanej temperatury. Różnicy tej nie wyjaśnia ogrzewanie cieczy przez głowicę.
+Na ekranie widać było wprawdzie smugi konwekcyjne nad głowicą, ale głowica była tylko
+letnia. Wartość literaturowa dla propan-1-olu spada do zmierzonej dopiero w~\SI{44}{\celsius},
+czyli przy ogrzaniu całej cieczy o~ponad \SI{20}{\kelvin}. Wynik jest natomiast zgodny
+z~wartością dla propan-2-olu (\SI{-11}{\meter\per\second}, ${\approx}0{,}8\sigma$).
+Na tej podstawie postawiono hipotezę, że w~naczyniu znajdował się alkohol izopropylowy.
+Hipotezy nie zweryfikowano: etykiety butelki nie sprawdzono, więc wyniku nie można
+traktować jako niezależnego potwierdzenia wartości tablicowej dla żadnej z~tych cieczy.
+Rozstrzygnięcie wymaga sprawdzenia etykiety oraz pomiaru temperatury termometrem
+umieszczonym w~kuwecie, który usunąłby też niepewność $u_T \approx \SI{11}{\meter\per\second}$
+--- największy składnik w~teście~\eqref{eq:test}.
+
+
+\begin{thebibliography}{9}
+\bibitem{skrypt}
+    \textit{Skrypt do ćwiczeń laboratoryjnych z~fizyki, I Pracownia Fizyczna}, ćwiczenie O22:
+    Pomiar prędkości dźwięku w~cieczy metodą optyczną, Wydział Fizyki,
+    Astronomii i~Informatyki Stosowanej, Uniwersytet Jagielloński, s.~263--266.
+\bibitem{javed}
+    M.~A.~Javed, E.~Baumhögger, J.~Vrabec, \textit{Thermodynamic speed of sound data for liquid
+    and supercritical alcohols}, J.~Chem. Eng. Data \textbf{64} (2019) 1035--1044,
+    DOI: 10.1021/acs.jced.8b00938, Tabele 5 i~6.
+\end{thebibliography}
+
+\end{document}
+% =============================================

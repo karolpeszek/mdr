@@ -232,7 +232,8 @@ i~ciśnieniu ok.~\SI{0.1}{\mega\pascal} wynosi ona~\cite{javed}:
     v^{(1)}(\SI{299.97}{\kelvin}) &= \SI{1199.6}{\meter\per\second} \quad \text{(1-propanol)}, \label{eq:vlit1} \\
     v^{(2)}(\SI{299.79}{\kelvin}) &= \SI{1132.8}{\meter\per\second} \quad \text{(2-propanol)}. \label{eq:vlit2}
 \end{align}
-Prędkość dźwięku w~cieczach maleje ze wzrostem temperatury. Współczynnik temperaturowy
+W~1- i~2-propanolu prędkość dźwięku maleje ze wzrostem temperatury w~całym zakresie
+\SIrange{250}{350}{\kelvin} zbadanym w~pracy~\cite{javed}. Współczynnik temperaturowy
 w~\SI{300}{\kelvin} obliczono jako średnią ilorazów różnicowych między izotermami
 \SIlist{250;300;350}{\kelvin} z~tej samej pracy:
 $\mathrm{d}v/\mathrm{d}T = \SI{-3.5}{\meter\per\second\per\kelvin}$ dla 1-propanolu
@@ -302,9 +303,9 @@ Na generatorze ustawiono częstotliwość ok.~\SI{913.6}{\kilo\hertz} i~przesuwa
 do chwili pojawienia się na ekranie ostrego, stabilnego obrazu poziomych prążków. Następnie
 zmierzono kursorami okres sygnału i~odczytano położenie śruby mikrometrycznej $z$.
 Pomiar powtórzono trzy razy niezależnie. Za każdym razem od nowa mierzono okres
-i~od nowa ustawiano reflektor na ten sam obraz cieniowy. Z~rozrzutu trzech wartości
-częstotliwości wyznaczono niepewność $u_\nu$, a~z~rozrzutu trzech położeń --- niepewność
-$u_z$. Obie przyjęto dla wszystkich dalszych pomiarów.
+i~od nowa ustawiano reflektor na ten sam obraz cieniowy. Z~trzech wartości
+częstotliwości wyznaczono niepewność $u_\nu$, a~z~trzech położeń --- niepewność $u_z$,
+obie jako błąd maksymalny. Obie przyjęto dla wszystkich dalszych pomiarów.
 
 \subsection{Położenia reflektora dla różnych częstotliwości}
 
@@ -321,8 +322,8 @@ Pomiar wykonano dla siedmiu częstotliwości z~zakresu
 \section{Wyniki pomiarów}
 % -------------------------------------------
 
-We wszystkich pomiarach przyjęto niepewność częstotliwości $u_\nu = \SI{0.3}{\kilo\hertz}$
-i~niepewność położenia śruby mikrometrycznej $u_z = \SI{0.06}{\milli\meter}$, wyznaczone
+We wszystkich pomiarach przyjęto niepewność częstotliwości $u_\nu = \SI{0.36}{\kilo\hertz}$
+i~niepewność położenia śruby mikrometrycznej $u_z = \SI{0.070}{\milli\meter}$, wyznaczone
 w~podsekcji~\ref{sec:wyn_niep}. Częstotliwość obliczano jako $\nu = 1/T$ ze zmierzonego okresu $T$.
 
 \subsection{Wyznaczenie niepewności pomiarowych}\label{sec:wyn_niep}
@@ -346,16 +347,17 @@ obrazu cieniowego zestawiono w~Tabeli~\ref{tab:repeat}.
     \end{tabular}
 \end{table}
 
-Za niepewność pojedynczego pomiaru przyjęto odchylenie standardowe serii $N = 3$ pomiarów:
+Odchylenie standardowe obliczone z~$N = 3$ pomiarów ma niepewność względną
+${\approx}1/\sqrt{2(N-1)} = 50\,\%$, dlatego za niepewność pojedynczego pomiaru przyjęto
+błąd maksymalny, czyli największe odchylenie od średniej:
 \begin{equation}
-    \sigma(x) = \sqrt{\frac{1}{N-1}\sum_{i=1}^{N}\left(x_i - \bar{x}\right)^2},
-    \label{eq:sigma}
+    \Delta_\text{max} x = \max_{i}\,\left|x_i - \bar{x}\right|,
+    \label{eq:maxerr}
 \end{equation}
-gdzie $\bar{x}$ --- średnia arytmetyczna. Otrzymano $u_\nu = \sigma(\nu) = \SI{0.3}{\kilo\hertz}$
-oraz $u_z = \sigma(z) = \SI{0.06}{\milli\meter}$. Każdy z~dalszych punktów jest pojedynczym
-pomiarem, więc niepewności nie dzielono przez $\sqrt{N}$. Odchylenie standardowe z~$N = 3$
-pomiarów ma niepewność względną ${\approx}1/\sqrt{2(N-1)} = 50\,\%$; wartość $u_z$ sprawdzono
-niezależnie w~podsekcji~\ref{sec:opr_lambda}.
+gdzie $\bar{x}$ --- średnia arytmetyczna serii. Otrzymano $u_\nu = \Delta_\text{max}\nu = \SI{0.36}{\kilo\hertz}$
+oraz $u_z = \Delta_\text{max} z = \SI{0.070}{\milli\meter}$. Każdy z~dalszych punktów jest pojedynczym
+pomiarem, więc niepewności nie dzielono przez $\sqrt{N}$. Wartość $u_z$ porównano z~rozrzutem
+reszt dopasowań w~podsekcji~\ref{sec:opr_lambda}.
 
 \subsection{Położenia reflektora dla różnych częstotliwości}
 
@@ -367,7 +369,7 @@ Częstotliwość mierzono raz na serię, przed odczytem położeń.
     \centering
     \caption{Położenia śruby mikrometrycznej $z_n$ dla kolejnych obrazów cieniowych
              $n = 1, \ldots, 7$ przy siedmiu częstotliwościach sygnału. Niepewności:
-             $u_\nu = \SI{0.3}{\kilo\hertz}$, $u_z = \SI{0.06}{\milli\meter}$.}
+             $u_\nu = \SI{0.36}{\kilo\hertz}$, $u_z = \SI{0.070}{\milli\meter}$.}
     \label{tab:raw}
     \footnotesize
     \begin{tabular}{S[table-format=1.4] S[table-format=4.1] *{7}{S[table-format=2.2]}}
@@ -391,7 +393,7 @@ Częstotliwość mierzono raz na serię, przed odczytem położeń.
     \includegraphics[width=0.82\textwidth]{fringe_raw.pdf}
     \caption{Położenie śruby mikrometrycznej $z$ w~funkcji numeru obrazu cieniowego $n$
              dla siedmiu częstotliwości sygnału. Słupki błędów odpowiadają niepewności
-             $u_z = \SI{0.06}{\milli\meter}$.}\label{fig:raw}
+             $u_z = \SI{0.070}{\milli\meter}$.}\label{fig:raw}
 \end{figure}
 
 
@@ -431,12 +433,12 @@ a~dopasowane proste przedstawiono na Rysunku~\ref{fig:fit_z}.
     \centering
     \caption{Parametry prostych $z = an + b$ dopasowanych dla każdej częstotliwości $\nu$,
              zredukowane $\chi^2/k$ ($k = 5$), długość fali $\lambda = 2|a|$ i~jej odwrotność.
-             Niepewność częstotliwości $u_\nu = \SI{0.3}{\kilo\hertz}$.}
+             Niepewność częstotliwości $u_\nu = \SI{0.36}{\kilo\hertz}$.}
     \label{tab:fit_z}
     \footnotesize
     \begin{tabular}{S[table-format=4.1]
                     S[table-format=-1.3]@{\,$\pm$\,}S[table-format=1.3]
-                    S[table-format=2.2]@{\,$\pm$\,}S[table-format=1.2]
+                    S[table-format=2.3]@{\,$\pm$\,}S[table-format=1.3]
                     S[table-format=1.2]
                     S[table-format=1.3]@{\,$\pm$\,}S[table-format=1.3]
                     S[table-format=1.3]@{\,$\pm$\,}S[table-format=1.3]}
@@ -445,13 +447,13 @@ a~dopasowane proste przedstawiono na Rysunku~\ref{fig:fit_z}.
             & {$\chi^2/k$} & \multicolumn{2}{c}{$\lambda$ [mm]}
             & \multicolumn{2}{c}{$1/\lambda$ [mm$^{-1}$]} \\
         \midrule
-        914.5  & -0.621 & 0.012 & 16.78 & 0.05 & 0.55 & 1.241 & 0.023 & 0.806 & 0.015 \\
-        929.0  & -0.614 & 0.012 & 15.99 & 0.05 & 1.04 & 1.228 & 0.023 & 0.814 & 0.015 \\
-        971.1  & -0.597 & 0.012 & 16.09 & 0.05 & 0.78 & 1.194 & 0.023 & 0.838 & 0.016 \\
-        995.4  & -0.560 & 0.012 & 16.24 & 0.05 & 0.62 & 1.121 & 0.023 & 0.892 & 0.018 \\
-        1041.1 & -0.561 & 0.012 & 17.64 & 0.05 & 2.08 & 1.123 & 0.023 & 0.891 & 0.018 \\
-        1077.8 & -0.518 & 0.012 & 16.61 & 0.05 & 0.67 & 1.036 & 0.023 & 0.965 & 0.021 \\
-        1142.1 & -0.491 & 0.012 & 17.52 & 0.05 & 0.06 & 0.983 & 0.023 & 1.017 & 0.024 \\
+        914.5  & -0.621 & 0.013 & 16.777 & 0.059 & 0.41 & 1.241 & 0.026 & 0.806 & 0.017 \\
+        929.0  & -0.614 & 0.013 & 15.989 & 0.059 & 0.79 & 1.228 & 0.026 & 0.814 & 0.018 \\
+        971.1  & -0.597 & 0.013 & 16.089 & 0.059 & 0.59 & 1.194 & 0.026 & 0.838 & 0.019 \\
+        995.4  & -0.560 & 0.013 & 16.239 & 0.059 & 0.47 & 1.121 & 0.026 & 0.892 & 0.021 \\
+        1041.1 & -0.561 & 0.013 & 17.640 & 0.059 & 1.57 & 1.123 & 0.026 & 0.891 & 0.021 \\
+        1077.8 & -0.518 & 0.013 & 16.607 & 0.059 & 0.51 & 1.036 & 0.026 & 0.965 & 0.025 \\
+        1142.1 & -0.491 & 0.013 & 17.517 & 0.059 & 0.04 & 0.983 & 0.026 & 1.017 & 0.027 \\
         \bottomrule
     \end{tabular}
 \end{table}
@@ -461,7 +463,7 @@ a~dopasowane proste przedstawiono na Rysunku~\ref{fig:fit_z}.
     \includegraphics[width=0.72\textwidth]{fringe_fit.pdf}
     \caption{Położenie śruby mikrometrycznej $z$ w~funkcji numeru obrazu cieniowego $n$
              z~prostymi $z = an + b$ dopasowanymi osobno dla każdej częstotliwości.
-             Słupki błędów odpowiadają niepewności $u_z = \SI{0.06}{\milli\meter}$.}\label{fig:fit_z}
+             Słupki błędów odpowiadają niepewności $u_z = \SI{0.070}{\milli\meter}$.}\label{fig:fit_z}
 \end{figure}
 
 Niepewności $u_a$ i~$u_b$ są jednakowe dla wszystkich częstotliwości, ponieważ zależą tylko
@@ -470,27 +472,26 @@ z~\SI{1.241}{\milli\meter} do \SI{0.983}{\milli\meter} przy wzroście częstotli
 z~\SI{914}{\kilo\hertz} do \SI{1142}{\kilo\hertz}, zgodnie ze wzorem~\eqref{eq:v}.
 
 \paragraph{Sprawdzenie $u_z$.} Łączne $\chi^2$ wszystkich siedmiu dopasowań ($k = 35$)
-wynosi $\chi^2/k = 0{,}83$. Daje to niezależną od trzech powtórzeń estymatę rozrzutu
-$s_z = u_z\sqrt{\chi^2/k} = \SI{0.055}{\milli\meter}$, z~niepewnością względną
-${\approx}1/\sqrt{2k} \approx 12\,\%$. Jest ona zgodna z~$u_z = \SI{0.061}{\milli\meter}$,
-więc przyjęta niepewność położenia jest poprawna mimo małej liczby powtórzeń.
+wynosi $\chi^2/k = 0{,}63$. Daje to niezależną od trzech powtórzeń estymatę odchylenia
+standardowego pojedynczego odczytu $s_z = u_z\sqrt{\chi^2/k} = \SI{0.055}{\milli\meter}$,
+z~niepewnością względną ${\approx}1/\sqrt{2k} \approx 12\,\%$. Błąd maksymalny
+$u_z = \SI{0.070}{\milli\meter}$ jest od niej większy o~ok.~$25\,\%$, czego należy się
+spodziewać po oszacowaniu z~góry; z~tego samego powodu $\chi^2/k < 1$.
 
-\paragraph{Nietypowe serie i~punkty.} Dwie serie wyróżniają się wartością $\chi^2$:
-\begin{itemize}
-    \item \SI{1142.1}{\kilo\hertz}: $\chi^2/k = 0{,}06$. Prawdopodobieństwo uzyskania tak
-          małej wartości przy $k = 5$ wynosi $P(\chi^2 \le 0{,}28) \approx 0{,}2\,\%$.
-          Rozstęp sześciu odstępów $\Delta z$ wynosi \SI{0.07}{\milli\meter}. Odchylenie
-          standardowe różnicy dwóch odczytów to $\sigma(\Delta z) = \sqrt{2}\,u_z \approx
-          \SI{0.086}{\milli\meter}$, a~oczekiwany rozstęp sześciu wartości z~rozkładu normalnego
-          wynosi ${\approx}2{,}5\,\sigma(\Delta z) \approx \SI{0.22}{\milli\meter}$, ponad
-          trzy razy więcej niż zaobserwowany. Może to oznaczać, że przy odczycie
-          tej serii sugerowano się oczekiwanym odstępem od poprzedniego położenia.
-    \item \SI{1041.1}{\kilo\hertz}: $\chi^2/k = 2{,}08$ ($P(\chi^2 \ge 10{,}4) \approx 6\,\%$).
-          Ostatni odstęp, $\Delta z = \SI{0.77}{\milli\meter}$, jest o~ok.~\SI{0.2}{\milli\meter}
-          większy od średniego (\SI{0.56}{\milli\meter}), a~reszta punktu $n = 7$ wynosi
-          $-2{,}3\,u_z$.
-\end{itemize}
-Podobny odstęp \SI{0.77}{\milli\meter} występuje w~serii \SI{929.0}{\kilo\hertz}
+\paragraph{Nietypowe serie i~punkty.} Wyróżnia się seria \SI{1142.1}{\kilo\hertz}:
+$\chi^2/k = 0{,}04$. Prawdopodobieństwo uzyskania tak małej wartości przy $k = 5$ wynosi
+$P(\chi^2 \le 0{,}21) \approx 0{,}1\,\%$. Rozstęp sześciu odstępów $\Delta z$ wynosi
+\SI{0.07}{\milli\meter}. Nawet przy odchyleniu standardowym odczytu $s_z = \SI{0.055}{\milli\meter}$
+odchylenie standardowe różnicy dwóch odczytów to $\sigma(\Delta z) = \sqrt{2}\,s_z \approx
+\SI{0.078}{\milli\meter}$, a~oczekiwany rozstęp sześciu wartości z~rozkładu normalnego wynosi
+${\approx}2{,}5\,\sigma(\Delta z) \approx \SI{0.19}{\milli\meter}$, prawie trzy razy więcej
+niż zaobserwowany. Może to oznaczać, że przy odczycie tej serii sugerowano się oczekiwanym
+odstępem od poprzedniego położenia.
+
+Największe $\chi^2/k = 1{,}57$ ma seria \SI{1041.1}{\kilo\hertz}
+($P(\chi^2 \ge 7{,}9) \approx 16\,\%$, więc odstępstwo nie jest istotne). Jej ostatni odstęp,
+$\Delta z = \SI{0.77}{\milli\meter}$, jest o~ok.~\SI{0.2}{\milli\meter} większy od średniego
+(\SI{0.56}{\milli\meter}), a~reszta punktu $n = 7$ wynosi $-2{,}0\,u_z$. Podobny odstęp \SI{0.77}{\milli\meter} występuje w~serii \SI{929.0}{\kilo\hertz}
 (między $n = 5$ i~$n = 6$), a~w~serii \SI{1077.8}{\kilo\hertz} odstępy \SI{0.41}{\milli\meter}
 i~\SI{0.59}{\milli\meter} wokół $n = 6$. Pominięty obraz dałby skok ${\approx}2\cdot\lambda/2
 \approx \SI{1.1}{\milli\meter}$, więc te odstępy wskazują raczej na pojedyncze odczyty
@@ -513,17 +514,17 @@ udział $u_\nu^2$ w~$\sigma_i^2$ nie przekracza $0{,}05\,\%$, więc niepewność
 wynika z~niepewności $u_z$ położenia śruby. Przy $\nu$ w~kHz i~$\lambda$ w~mm prędkość $v$
 otrzymuje się bezpośrednio w~m/s. Otrzymano:
 \begin{equation}
-    v = \SI{1138}{\meter\per\second}, \qquad u_\text{stat}(v) = \SI{9}{\meter\per\second},
+    v = \SI{1138}{\meter\per\second}, \qquad u_\text{stat}(v) = \SI{10.0}{\meter\per\second},
     \label{eq:v_0}
 \end{equation}
-przy $\chi^2/k = 0{,}78$ ($k = 6$). Średnia ważona iloczynów $\nu_i\lambda_i$ daje tę samą
+przy $\chi^2/k = 0{,}59$ ($k = 6$). Średnia ważona iloczynów $\nu_i\lambda_i$ daje tę samą
 wartość. Dopasowanie i~reszty przedstawiono na Rysunku~\ref{fig:fit_v}. Reszty nie wykazują
 trendu względem $1/\lambda$.
 
 \paragraph{Test wyrazu wolnego.} Jako test na addytywny efekt systematyczny dopasowano
-też model~\eqref{eq:nu_fit} z~wyrazem wolnym. Otrzymano $v = (1035 \pm 105)$~m/s
-i~$c = (90 \pm 92)$~kHz, przy $\chi^2/k = 0{,}94$ ($k = 5$). Wyraz wolny jest zgodny z~zerem
-($|c|/u_c \approx 0{,}98$), więc addytywnego efektu systematycznego nie wykryto.
+też model~\eqref{eq:nu_fit} z~wyrazem wolnym. Otrzymano $v = (1040 \pm 120)$~m/s
+i~$c = (90 \pm 110)$~kHz, przy $\chi^2/k = 0{,}71$ ($k = 5$). Wyraz wolny jest zgodny z~zerem
+($|c|/u_c \approx 0{,}85$), więc addytywnego efektu systematycznego nie wykryto.
 Niepewność $v$ w~tym modelu jest dwunastokrotnie większa, bo $1/\lambda$ zmienia się tylko
 w~przedziale $0{,}81$--$1{,}02$~mm$^{-1}$, daleko od zera, i~parametry są niemal całkowicie
 skorelowane: $\rho(v, c) = -0{,}997$.
@@ -535,7 +536,7 @@ skorelowane: $\rho(v, c) = -0{,}997$.
              z~prostą modelu końcowego $\nu = v/\lambda$ (linia ciągła) i~prostą
              $\nu = v/\lambda + c$ (linia przerywana), obie dopasowane metodą wariancji
              efektywnej. Poziome słupki błędów odpowiadają niepewnościom $u(1/\lambda)$
-             z~Tabeli~\ref{tab:fit_z}; pionowe ($u_\nu = \SI{0.3}{\kilo\hertz}$) są mniejsze
+             z~Tabeli~\ref{tab:fit_z}; pionowe ($u_\nu = \SI{0.36}{\kilo\hertz}$) są mniejsze
              od znaczników. Dół: reszty względem modelu końcowego ze słupkami $\sigma_i$
              ze wzoru~\eqref{eq:eff_var}.}\label{fig:fit_v}
 \end{figure}
@@ -544,14 +545,14 @@ skorelowane: $\rho(v, c) = -0{,}997$.
 Błąd skali śruby mikrometrycznej działa multiplikatywnie i~nie wpływa na $c$. Przyjęto,
 że na mierzonym odcinku $z_1 - z_7 \approx \SI{3.4}{\milli\meter}$ nie przekracza on jednej
 działki (\SI{0.01}{\milli\meter}), co daje $u_\text{skala} = v\cdot 0{,}01/3{,}4
-\approx \SI{3}{\meter\per\second}$. Łącznie:
+\approx \SI{3.4}{\meter\per\second}$. Łącznie:
 \begin{equation}
-    u(v) = \sqrt{u_\text{stat}^2 + u_\text{skala}^2} = \sqrt{8{,}7^2 + 3{,}4^2}~\si{\meter\per\second}
-    \approx \SI{9}{\meter\per\second}.
+    u(v) = \sqrt{u_\text{stat}^2 + u_\text{skala}^2} = \sqrt{10{,}0^2 + 3{,}4^2}~\si{\meter\per\second}
+    \approx \SI{11}{\meter\per\second}.
     \label{eq:u_v_tot}
 \end{equation}
-Dryf generatora w~trakcie serii nie wpływa na wynik: nawet zmiana o~$3u_\nu = \SI{1}{\kilo\hertz}$
-to ${\approx}0{,}1\,\%$ częstotliwości, wobec ${\approx}0{,}8\,\%$ niepewności $v$.
+Dryf generatora w~trakcie serii nie wpływa na wynik: nawet zmiana o~$3u_\nu = \SI{1.1}{\kilo\hertz}$
+to ${\approx}0{,}1\,\%$ częstotliwości, wobec ${\approx}0{,}9\,\%$ niepewności $v$.
 
 \paragraph{Porównanie z~literaturą.} Temperatury cieczy nie mierzono. Do porównania
 przyjęto temperaturę sali $T = (22 \pm 3)$~\si{\celsius}. Jest to założenie: przedział
@@ -569,7 +570,7 @@ Jego wartości zestawiono w~Tabeli~\ref{tab:compare}.
 
 \begin{table}[H]
     \centering
-    \caption{Porównanie wyznaczonej prędkości dźwięku $v = (1138 \pm 9)$~m/s z~wartościami
+    \caption{Porównanie wyznaczonej prędkości dźwięku $v = (1138 \pm 11)$~m/s z~wartościami
              literaturowymi~\cite{javed} przeliczonymi do $T = (22 \pm 3)$~\si{\celsius}.
              Różnice obliczono z~wartości niezaokrąglonych ($v = \SI{1138.4}{\meter\per\second}$,
              $v_\text{lit} = \SI{1216.6}{\meter\per\second}$ i~\SI{1149.8}{\meter\per\second}).
@@ -581,15 +582,15 @@ Jego wartości zestawiono w~Tabeli~\ref{tab:compare}.
         {ciecz} & \multicolumn{2}{c}{$v_\text{lit}$ [m/s]} & {$v - v_\text{lit}$ [m/s]}
             & {różnica [\%]} & {test~\eqref{eq:test}} & {$T$ [\si{\celsius}]} \\
         \midrule
-        1-propanol & 1217 & 11 & -78 & -6.4 & 5.5 & 44 \\
-        2-propanol & 1150 & 11 & -11 & -1.0 & 0.8 & 25 \\
+        1-propanol & 1217 & 11 & -78 & -6.4 & 5.2 & 44 \\
+        2-propanol & 1150 & 11 & -11 & -1.0 & 0.7 & 25 \\
         \bottomrule
     \end{tabular}
 \end{table}
 
-Wynik nie jest zgodny z~wartością dla 1-propanolu (${\approx}5{,}5\sigma$ po uwzględnieniu
+Wynik nie jest zgodny z~wartością dla 1-propanolu (${\approx}5{,}2\sigma$ po uwzględnieniu
 niepewności systematycznych i~nieznanej temperatury). Jest zgodny z~wartością dla
-2-propanolu (${\approx}0{,}8\sigma$).
+2-propanolu (${\approx}0{,}7\sigma$).
 
 
 % -------------------------------------------
@@ -598,13 +599,15 @@ niepewności systematycznych i~nieznanej temperatury). Jest zgodny z~wartością
 
 \subsection{Wyznaczenie niepewności pomiarowych}
 
-Z~trzech niezależnych pomiarów wyznaczono $u_z = \SI{0.06}{\milli\meter}$ i~$u_\nu = \SI{0.3}{\kilo\hertz}$.
-Niepewność położenia jest sześciokrotnie większa od rozdzielczości śruby
+Z~trzech niezależnych pomiarów wyznaczono błędy maksymalne $u_z = \SI{0.070}{\milli\meter}$
+i~$u_\nu = \SI{0.36}{\kilo\hertz}$. Niepewność położenia jest siedmiokrotnie większa od rozdzielczości śruby
 (\SI{0.01}{\milli\meter}). Wynika to z~ustawiania reflektora na oko: obraz prążków był mało
 kontrastowy, a~śruba mikrometryczna przesuwała się skokowo, więc moment pojawienia się ostrego
-obrazu dało się wskazać tylko z~dokładnością kilku działek. Trzy powtórzenia wyznaczają
-$u_z$ tylko z~dokładnością ${\approx}50\,\%$, ale niezależna estymata z~reszt wszystkich
-dopasowań, $s_z = \SI{0.055}{\milli\meter}$ (${\approx}12\,\%$), jest z~nią zgodna.
+obrazu dało się wskazać tylko z~dokładnością kilku działek. Błąd maksymalny przyjęto, ponieważ trzy
+powtórzenia wyznaczają odchylenie standardowe tylko z~dokładnością ${\approx}50\,\%$.
+Odchylenie standardowe odczytu oszacowane z~reszt wszystkich dopasowań,
+$s_z = \SI{0.055}{\milli\meter}$ (${\approx}12\,\%$), jest mniejsze od $u_z$, więc przyjęta
+niepewność jest zachowawcza.
 Niepewność częstotliwości jest pomijalna: odpowiada za mniej niż $0{,}05\,\%$ wariancji
 punktów w~dopasowaniu $\nu(1/\lambda)$.
 
@@ -612,10 +615,10 @@ punktów w~dopasowaniu $\nu(1/\lambda)$.
 
 Położenia kolejnych obrazów cieniowych układają się na prostych, co potwierdza, że obraz
 powtarza się przy przesunięciu reflektora o~stałą odległość $\lambda/2$, zgodnie ze
-wzorem~\eqref{eq:dz}. Wyznaczone długości fali maleją od $(1{,}241 \pm 0{,}023)$~mm przy
-\SI{914.5}{\kilo\hertz} do $(0{,}983 \pm 0{,}023)$~mm przy \SI{1142.1}{\kilo\hertz}.
+wzorem~\eqref{eq:dz}. Wyznaczone długości fali maleją od $(1{,}241 \pm 0{,}026)$~mm przy
+\SI{914.5}{\kilo\hertz} do $(0{,}983 \pm 0{,}026)$~mm przy \SI{1142.1}{\kilo\hertz}.
 Seria \SI{1142.1}{\kilo\hertz} jest dopasowana podejrzanie dobrze
-($P(\chi^2 \le \chi^2_\text{obs}) \approx 0{,}2\,\%$), co może wskazywać, że jej odczyty nie były
+($P(\chi^2 \le \chi^2_\text{obs}) \approx 0{,}1\,\%$), co może wskazywać, że jej odczyty nie były
 niezależne od oczekiwanego odstępu. Trzy odczyty w~innych seriach są przesunięte
 o~ok.~\SI{0.2}{\milli\meter}, ale zmieniają wynik końcowy tylko o~\SI{-8}{\meter\per\second}.
 
@@ -623,27 +626,27 @@ o~ok.~\SI{0.2}{\milli\meter}, ale zmieniają wynik końcowy tylko o~\SI{-8}{\met
 
 Prędkość dźwięku w~cieczy opisanej jako alkohol propylowy wynosi:
 \begin{equation*}
-    v = (1138 \pm 9)~\si{\meter\per\second},
+    v = (1138 \pm 11)~\si{\meter\per\second},
 \end{equation*}
 gdzie niepewność łączna obejmuje niepewność statystyczną dopasowania
-(\SI{8.7}{\meter\per\second}) i~niepewność skali śruby (\SI{3.4}{\meter\per\second}).
+(\SI{10.0}{\meter\per\second}) i~niepewność skali śruby (\SI{3.4}{\meter\per\second}).
 Model bez wyrazu wolnego przyjęto a~priori ze wzoru~\eqref{eq:v}. Dopasowanie z~wyrazem
-wolnym nie wykazało addytywnego efektu systematycznego ($|c|/u_c \approx 0{,}98$).
+wolnym nie wykazało addytywnego efektu systematycznego ($|c|/u_c \approx 0{,}85$).
 
 Wynik nie jest zgodny z~wartością literaturową dla propan-1-olu, czyli cieczy, którą
 w~polskiej nomenklaturze oznacza nazwa ,,alkohol propylowy'': różnica wynosi
-\SI{-78}{\meter\per\second}, ${\approx}5{,}5\sigma$, już po uwzględnieniu skali śruby
+\SI{-78}{\meter\per\second}, ${\approx}5{,}2\sigma$, już po uwzględnieniu skali śruby
 i~nieznanej temperatury. Różnicy tej nie wyjaśnia ogrzewanie cieczy przez głowicę.
 Na ekranie widać było wprawdzie smugi konwekcyjne nad głowicą, ale głowica była tylko
 letnia. Wartość literaturowa dla propan-1-olu spada do zmierzonej dopiero w~\SI{44}{\celsius},
 czyli przy ogrzaniu całej cieczy o~ponad \SI{20}{\kelvin}. Wynik jest natomiast zgodny
-z~wartością dla propan-2-olu (\SI{-11}{\meter\per\second}, ${\approx}0{,}8\sigma$).
+z~wartością dla propan-2-olu (\SI{-11}{\meter\per\second}, ${\approx}0{,}7\sigma$).
 Na tej podstawie postawiono hipotezę, że w~naczyniu znajdował się alkohol izopropylowy.
 Hipotezy nie zweryfikowano: etykiety butelki nie sprawdzono, więc wyniku nie można
 traktować jako niezależnego potwierdzenia wartości tablicowej dla żadnej z~tych cieczy.
 Rozstrzygnięcie wymaga sprawdzenia etykiety oraz pomiaru temperatury termometrem
 umieszczonym w~kuwecie, który usunąłby też niepewność $u_T \approx \SI{11}{\meter\per\second}$
---- największy składnik w~teście~\eqref{eq:test}.
+--- składnik testu~\eqref{eq:test} tej samej wielkości co $u(v)$.
 
 
 \begin{thebibliography}{9}

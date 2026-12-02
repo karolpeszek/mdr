@@ -1,0 +1,1151 @@
+\documentclass[12pt, a4paper]{article}
+
+% --- Pakiety ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[polish]{babel}
+\usepackage{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{siunitx}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{float}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{fancyhdr}
+
+% --- Marginesy ---
+\geometry{
+    top=2.5cm,
+    bottom=2.5cm,
+    left=2.5cm,
+    right=2.5cm,
+    footskip=2cm
+}
+
+% --- Stopka ---
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\fancyfoot[R]{\includegraphics[height=0.8cm]{lumon.pdf}}
+
+% --- Konfiguracja siunitx ---
+\sisetup{
+    output-decimal-marker = {,},
+    separate-uncertainty = true
+}
+
+% --- Dane raportu ---
+\newcommand{\tytul}{Analiza fourierowska}
+\newcommand{\codeword}{Bellingham}
+\newcommand{\nrCwiczenia}{F1}
+\newcommand{\autor}{Karol Peszek}
+\newcommand{\nrGrupy}{A}
+\newcommand{\dataWykonania}{24 listopada i~1 grudnia 2026}
+
+% --- Tytuł dokumentu ---
+\title{
+    \large I Pracownia Fizyczna \\[0.5em]
+    \textbf{Ćwiczenie \nrCwiczenia} \\[0.3em]
+    \LARGE \tytul\space''\codeword''
+}
+\author{
+    \autor\\
+     Grupa \nrGrupy}
+\date{
+    Data wykonania pomiarów: \dataWykonania\\
+}
+
+% =============================================
+\begin{document}
+\setlength{\emergencystretch}{1.5em}
+% =============================================
+
+\maketitle
+\thispagestyle{empty}
+\newpage
+
+% -------------------------------------------
+\section{Cel ćwiczenia}
+% -------------------------------------------
+
+W~niniejszej pracy wyznaczono współczynniki szeregu Fouriera sygnałów prostokątnego
+i~trójkątnego o~częstotliwości \SI{1}{\kilo\hertz}, wykorzystując szeregowy układ RLC
+jako filtr wybierający kolejne nieparzyste harmoniczne ($k = 1, 3, \ldots, 11$).
+Współczynnik przenoszenia układu dla każdej harmonicznej wyznaczono z~pomiaru amplitud
+sygnału sinusoidalnego, a~z~niego --- opór strat cewki i~jego zależność od częstotliwości
+i~amplitudy prądu. Otrzymane współczynniki porównano z~wartościami teoretycznymi
+i~zrekonstruowano z~nich oba sygnały. Zmierzono także krzywe rezonansowe układu dla
+częstotliwości rezonansowych 3, 5 i~\SI{7}{\kilo\hertz} oraz zbadano wpływ oporu na ich kształt.
+
+% -------------------------------------------
+\section{Wstęp teoretyczny}
+% -------------------------------------------
+
+\subsection{Szereg Fouriera}
+
+Funkcję okresową $F$ o~okresie $T$ można rozłożyć na szereg Fouriera~\cite{skrypt}:
+\begin{equation}
+    F(t) = \frac{a_0}{2} + \sum_{k=1}^{\infty} a_k \cos(k\omega t)
+         + \sum_{k=1}^{\infty} b_k \sin(k\omega t),
+    \label{eq:fourier}
+\end{equation}
+gdzie $\omega = 2\pi/T$ --- częstość kołowa, a~współczynniki $a_k$ i~$b_k$ dane są
+wzorami~\cite{skrypt}:
+\begin{equation}
+    a_k = \frac{2}{T}\int_{t_0}^{t_0+T} F(t)\cos(k\omega t)\,\mathrm{d}t, \qquad
+    b_k = \frac{2}{T}\int_{t_0}^{t_0+T} F(t)\sin(k\omega t)\,\mathrm{d}t.
+    \label{eq:coeffs}
+\end{equation}
+Składnik $k$-ty szeregu jest drganiem harmonicznym o~częstotliwości $f_k = k f_1$,
+gdzie $f_1 = 1/T$ --- częstotliwość podstawowa sygnału. Współczynniki
+$a_k$, $b_k$ są więc amplitudami kolejnych harmonicznych.
+
+Jeśli funkcja $F$ spełnia warunki Dirichleta, tzn.\ przedział okresu można podzielić na
+skończoną liczbę podprzedziałów, w~których $F$ jest ciągła i~monotoniczna, a~w~każdym
+punkcie nieciągłości istnieją granice jednostronne $F(t^-)$ i~$F(t^+)$, to szereg
+\eqref{eq:fourier} jest zbieżny. Jego suma jest równa $F(t)$ w~punktach ciągłości
+i~$\left[F(t^-) + F(t^+)\right]/2$ w~punktach nieciągłości~\cite{skrypt}.
+
+\subsection{Sygnał prostokątny}
+
+Sygnał prostokątny o~amplitudzie $U$ ma postać~\cite{skrypt}:
+\begin{equation}
+    F(t) =
+    \begin{cases}
+        \phantom{-}U & \text{dla } t \in \left(0, \tfrac{T}{2}\right), \\[2pt]
+        -U & \text{dla } t \in \left(\tfrac{T}{2}, T\right).
+    \end{cases}
+    \label{eq:square}
+\end{equation}
+Funkcja ta jest nieparzysta, więc $a_k = 0$ dla wszystkich $k$. Z~wzoru~\eqref{eq:coeffs}
+otrzymuje się~\cite{skrypt}:
+\begin{equation}
+    b_k =
+    \begin{cases}
+        \dfrac{4U}{k\pi} & \text{dla } k = 1, 3, 5, \ldots, \\[6pt]
+        0 & \text{dla } k = 2, 4, 6, \ldots
+    \end{cases}
+    \label{eq:bk_square}
+\end{equation}
+Amplitudy harmonicznych maleją jak $1/k$, a~sygnał zawiera wyłącznie nieparzyste
+harmoniczne.
+
+\subsection{Sygnał trójkątny}
+
+Sygnał trójkątny o~amplitudzie $U$ ma postać~\cite{skrypt}:
+\begin{equation}
+    F(t) =
+    \begin{cases}
+        \dfrac{4Ut}{T} & \text{dla } t \in \left(-\tfrac{T}{4}, \tfrac{T}{4}\right), \\[8pt]
+        U\left(2 - \dfrac{4t}{T}\right) & \text{dla } t \in \left(\tfrac{T}{4}, \tfrac{3T}{4}\right),
+    \end{cases}
+    \label{eq:triangle}
+\end{equation}
+z~maksimum $U$ dla $t = T/4$ i~minimum $-U$ dla $t = -T/4$. Funkcja jest nieparzysta,
+więc $a_k = 0$, a~współczynniki $b_k$ wynoszą~\cite{skrypt}:
+\begin{equation}
+    b_k = \frac{8U}{(k\pi)^2}\sin\frac{k\pi}{2}, \qquad k = 1, 2, 3, \ldots
+    \label{eq:bk_triangle}
+\end{equation}
+Dla parzystych $k$ współczynniki znikają, a~dla nieparzystych mają naprzemienne
+znaki: $b_1 > 0$, $b_3 < 0$, $b_5 > 0$ itd. Ich moduły maleją jak $1/k^2$, czyli szybciej
+niż dla sygnału prostokątnego, ponieważ sygnał trójkątny jest ciągły.
+Współczynniki zależą od wyboru początku osi czasu: dla sygnału przesuniętego
+o~$T/4$ niezerowe są $a_k$ zamiast $b_k$~\cite{skrypt}, co trzeba uwzględnić przy
+rekonstrukcji sygnału.
+
+\subsection{Szeregowy układ RLC}\label{sec:rlc}
+
+Układ pokazany na Rysunku~\ref{fig:rlc} składa się z~szeregowo połączonych
+kondensatora $C$, cewki $L$ i~opornika $R$. Na wejście (WE) podawane jest napięcie,
+a~sygnałem wyjściowym (WY) jest spadek napięcia na oporze $R$, proporcjonalny do prądu
+płynącego w~obwodzie.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{rlc.pdf}
+    \caption{Schemat szeregowego układu RLC. Napięcie wejściowe podawane jest na zaciski
+             WE, napięcie wyjściowe mierzone jest na oporze $R$ (zaciski WY).
+             Źródło:~\cite{skrypt}.}\label{fig:rlc}
+\end{figure}
+
+Z~drugiego prawa Kirchhoffa dla napięcia wymuszającego $U\cos(\omega t)$ ładunek $q$
+na kondensatorze spełnia równanie~\cite{skrypt}:
+\begin{equation}
+    L\frac{\mathrm{d}^2 q}{\mathrm{d}t^2} + R\frac{\mathrm{d}q}{\mathrm{d}t} + \frac{q}{C}
+    = U\cos(\omega t),
+    \label{eq:ode}
+\end{equation}
+analogiczne do równania tłumionego oscylatora harmonicznego z~siłą wymuszającą.
+Rozwiązanie ogólne równania jednorodnego zanika wykładniczo, więc w~stanie ustalonym
+pozostaje rozwiązanie szczególne~\cite{skrypt}:
+\begin{equation}
+    q(t) = A_q(\omega)\cos(\omega t + \delta), \qquad
+    A_q(\omega) = \frac{U/L}{\sqrt{\left(\omega_0^2 - \omega^2\right)^2
+                  + \left(\frac{R}{L}\right)^2\omega^2}},
+    \label{eq:Aq}
+\end{equation}
+gdzie $\delta$ --- przesunięcie fazowe, a~$\omega_0$ --- częstość drgań własnych:
+\begin{equation}
+    \omega_0^2 = \frac{1}{LC}.
+    \label{eq:omega0}
+\end{equation}
+Prąd $I = \mathrm{d}q/\mathrm{d}t$ ma amplitudę $A_I(\omega) = \omega A_q(\omega)$ (skrypt~\cite{skrypt} podaje $-\omega A_q$;
+znak oznacza jedynie przesunięcie fazy o~$\pi/2$ względem ładunku i~nie wpływa na amplitudę),
+więc amplituda napięcia wyjściowego $U_\text{WY} = R A_I$ wynosi:
+\begin{equation}
+    U_\text{WY}(\omega) = \frac{\omega R U/L}{\sqrt{\left(\omega_0^2 - \omega^2\right)^2
+                  + \left(\frac{R}{L}\right)^2\omega^2}}
+    = \frac{R\,U}{\sqrt{R^2 + \left(\omega L - \frac{1}{\omega C}\right)^2}}.
+    \label{eq:Uwy}
+\end{equation}
+Amplituda prądu jest maksymalna dla $\omega_r = \omega_0$ (rezonans ładunku występuje
+przy $\omega_r^2 = \omega_0^2 - \tfrac{1}{2}(R/L)^2$)~\cite{skrypt}. W~rezonansie reaktancje
+cewki i~kondensatora znoszą się i~$U_\text{WY} = U$. Szerokość krzywej rezonansowej
+na poziomie $U_\text{WY} = U/\sqrt{2}$ wynosi:
+\begin{equation}
+    \Delta\omega = \frac{R}{L}, \qquad \Delta f = \frac{R}{2\pi L},
+    \label{eq:width}
+\end{equation}
+i~nie zależy od $\omega_0$. Ze wzrostem $R$ krzywa staje się szersza, a~układ mniej
+selektywny. Wzór~\eqref{eq:width} wynika z~warunku
+$|\omega L - 1/(\omega C)| = R$, którego dwa dodatnie rozwiązania różnią się dokładnie o~$R/L$.
+
+\subsection{Układ RLC jako filtr harmonicznych}
+
+Jeżeli na wejście układu dostrojonego do częstości $\omega_0 = k\omega$ poda się sygnał
+okresowy o~częstości $\omega$, to każda harmoniczna jest przenoszona zgodnie ze
+wzorem~\eqref{eq:Uwy}. Stosunek przenoszenia harmonicznej $m$-tej do $k$-tej wynosi:
+\begin{equation}
+    \frac{U_\text{WY}(m\omega)/U_m}{U_\text{WY}(k\omega)/U_k}
+    = \frac{1}{\sqrt{1 + Q^2\left(\frac{m}{k} - \frac{k}{m}\right)^2}},
+    \qquad Q = \frac{\omega_0 L}{R},
+    \label{eq:selectivity}
+\end{equation}
+gdzie $U_m$ --- amplituda $m$-tej harmonicznej na wejściu, $Q$ --- dobroć układu.
+Dla dużej dobroci sąsiednie harmoniczne są silnie tłumione i~na wyjściu pozostaje
+praktycznie tylko składowa $k$-ta. Względny odstęp sąsiednich harmonicznych,
+$|(k\pm2)/k - k/(k\pm2)|$, maleje jednak ze wzrostem $k$, więc przy ustalonej dobroci filtr
+jest dla wyższych harmonicznych coraz mniej selektywny; np. dla $Q = 9$ i~$k = 11$ harmoniczne
+9 i~13 są przenoszone ze współczynnikami 0,26 i~0,31. W~granicy dużej dobroci amplituda
+składowej $k$-tej na wyjściu jest proporcjonalna do współczynnika $b_k$~\cite{skrypt}:
+\begin{equation}
+    U_{k,\text{WY}} = A_k\, b_k,
+    \label{eq:Ukwy}
+\end{equation}
+gdzie $A_k$ --- współczynnik przenoszenia układu dla częstotliwości $f_k$. W~układzie
+idealnym $A_k = 1$, w~rzeczywistym jest mniejszy przez opór strat cewki. Impedancja
+wyjściowa generatora nie wpływa na $A_k$, bo $A_k$ jest stosunkiem napięć na zaciskach WY
+i~WE, ale zmniejsza samo napięcie na zaciskach WE. Współczynnik $A_k$ wyznacza się, podając na wejście sygnał
+sinusoidalny o~częstotliwości $f_k$ i~amplitudzie $A_{k,\text{WE}}$ i~mierząc amplitudę
+wyjściową $A_{k,\text{WY}}$~\cite{skrypt}:
+\begin{equation}
+    A_{k,\text{WY}} = A_k A_{k,\text{WE}}
+    \quad\Rightarrow\quad
+    A_k = \frac{A_{k,\text{WY}}}{A_{k,\text{WE}}}.
+    \label{eq:Ak}
+\end{equation}
+Łącząc wzory~\eqref{eq:Ukwy} i~\eqref{eq:Ak}, otrzymuje się doświadczalną wartość
+współczynnika Fouriera:
+\begin{equation}
+    |b_k^\text{exp}| = \frac{U_{k,\text{WY}}}{A_k}
+    = U_{k,\text{WY}}\,\frac{A_{k,\text{WE}}}{A_{k,\text{WY}}}.
+    \label{eq:bk_exp}
+\end{equation}
+Pomiar amplitudy na oscyloskopie nie daje znaku współczynnika, więc mierzone są
+moduły $|b_k|$.
+
+\subsection{Model dopasowania krzywej rezonansowej}
+
+Do zmierzonych krzywych rezonansowych dopasowuje się funkcję postaci~\cite{skrypt}:
+\begin{equation}
+    f(\omega) = \frac{\omega P_1}{\sqrt{\left(P_2 - \omega^2\right)^2 + P_3\,\omega^2}},
+    \label{eq:fit}
+\end{equation}
+gdzie $P_1$, $P_2$, $P_3$ --- parametry dopasowania. Porównanie ze wzorem~\eqref{eq:Uwy}
+daje ich znaczenie fizyczne:
+\begin{equation}
+    P_1 = \frac{RU}{L}, \qquad P_2 = \omega_0^2 = \frac{1}{LC}, \qquad
+    P_3 = \left(\frac{R}{L}\right)^2.
+    \label{eq:params}
+\end{equation}
+Trzy parametry nie wystarczają do wyznaczenia czterech wielkości $U$, $R$, $L$, $C$,
+dlatego przyjmuje się nastawioną wartość $L$ i~wyznacza:
+\begin{equation}
+    R = L\sqrt{P_3}, \qquad C = \frac{1}{L P_2}, \qquad U = \frac{P_1}{\sqrt{P_3}}.
+    \label{eq:RCU}
+\end{equation}
+W~rzeczywistym układzie prąd płynie także przez opór strat cewki i~opór wewnętrzny
+generatora, a~napięcie wyjściowe mierzy się tylko na oporniku $R$, dlatego w~$P_1$ i~$P_3$
+występują różne opory; uwzględniono to w~części~\ref{sec:opr_resonance}.
+
+% -------------------------------------------
+\section{Opis układu pomiarowego}
+% -------------------------------------------
+
+Schemat układu pomiarowego przedstawiono na Rysunku~\ref{fig:schema}, a~zdjęcie układu
+na Rysunku~\ref{fig:uklad}. Szeregowy obwód RLC (Rysunek~\ref{fig:rlc}) zbudowano
+z~trzech elementów dekadowych połączonych kablami w~kolejności: kondensator, cewka, opornik.
+Opornik umieszczono od strony wspólnej masy generatora i~oscyloskopu, dzięki czemu
+napięcie wyjściowe na oporze $R$ można było mierzyć względem masy.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{schema.pdf}
+    \caption{Schemat układu pomiarowego. W~niniejszym pomiarze kanały oscyloskopu
+             zamieniono względem schematu: kanał~1 mierzył sygnał wyjściowy (WY),
+             a~kanał~2 sygnał wejściowy (WE) układu RLC.
+             Źródło:~\cite{skrypt}.}\label{fig:schema}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \IfFileExists{schema.jpg}{%
+        \includegraphics[width=0.72\textwidth]{schema.jpg}%
+    }{%
+        \fbox{\parbox[c][5cm][c]{0.72\textwidth}{\centering\textcolor{red}{[zdjęcie układu --- schema.jpg]}}}%
+    }
+    \caption{Układ pomiarowy. Na pierwszym planie z~lewej generator, obok dekada
+             pojemności i~dekada oporu, z~tyłu dekada indukcyjności, z~prawej oscyloskop.}\label{fig:uklad}
+\end{figure}
+
+Do pomiarów wykorzystano:
+\begin{itemize}
+    \item generator funkcyjny GW Instek MFG-2110 (pasmo do \SI{10}{\mega\hertz}) sygnałów
+          sinusoidalnych, prostokątnych i~trójkątnych, o~impedancji wyjściowej
+          $R_G = \SI{50}{\ohm}$~\cite{mfg}; częstotliwość nastawiano z~rozdzielczością
+          \SI{1}{\micro\hertz}, a~stabilność wzorca czasu wynosi \SI{20}{ppm}~\cite{mfg},
+          więc niepewność częstotliwości jest pomijalna; nastawie amplitudy \SI{10}{\volt}
+          odpowiadało zmierzone napięcie bez obciążenia \SI{10.4}{\volt} (część~\ref{sec:opr_tuning}),
+          co wskazuje na tryb obciążenia High-Z,
+% TODO (Karol): potwierdzić tryb obciążenia generatora (High-Z / 50 Ω)
+    \item dwukanałowy oscyloskop cyfrowy Keysight EDUX1052A (pasmo \SI{50}{\mega\hertz},
+          próbkowanie 1~GSa/s, przetwornik 8-bitowy) o~dokładności
+          wzmocnienia DC $\pm 3\,\%$ pełnej skali dla czułości od \SI{10}{\milli\volt}/dz.
+          w~górę~\cite{keysight},
+    \item dekadę pojemności PeakTech 3275 (\SIrange{0.1}{11111}{\nano\farad}, krok
+          \SI{0.1}{\nano\farad}, tolerancja $\pm 5\,\%$~\cite{peaktech}),
+    \item dekadę indukcyjności Spójnia (Warszawa), typ 4/68 (krok \SI{100}{\micro\henry}),
+          nastawioną przez cały czas na $L = \SI{0.1}{\henry}$,
+    \item dekadę oporu PeakTech 3265 (krok \SI{1}{\ohm}, tolerancja $\pm 5\,\%$~\cite{peaktech}),
+          nastawianą na $R = 100$, $200$ i~\SI{500}{\ohm},
+    \item multimetr cyfrowy Metex M-4650CR (zakres \SI{200}{\ohm}, rozdzielczość
+          \SI{0.01}{\ohm}) do pomiaru oporu cewki dla prądu stałego,
+    \item przewody z~wtykami bananowymi, kable koncentryczne BNC, trójnik BNC i~przejściówki
+          BNC--banan.
+\end{itemize}
+
+Wyjście generatora połączono przez trójnik BNC z~zaciskami wejściowymi (WE) obwodu RLC
+oraz z~kanałem~2 oscyloskopu, który rejestrował sygnał wejściowy. Napięcie na oporze $R$
+(zaciski WY) doprowadzono do kanału~1. Oscyloskop wyzwalano sygnałem z~kanału~2,
+o~stałej amplitudzie, dzięki czemu na ekranie jednocześnie obserwowano przebieg
+wejściowy i~wyjściowy.
+
+Faktyczne dostrojenie obwodu może też odbiegać od wynikającego z~nastaw $L$ i~$C$
+ze względu na dodatkowe pojemności połączeń~\cite{skrypt}.
+
+% -------------------------------------------
+\section{Procedura pomiarowa}
+% -------------------------------------------
+
+\subsection{Badanie tłumienia układu}\label{sec:proc_tuning}
+
+Pomiary wykonano w~dwóch terminach: 24 listopada 2026 (kalibracja układu) i~1 grudnia 2026
+(pozostałe części ćwiczenia oraz powtórzenie kalibracji). Przez cały czas trwania ćwiczenia
+indukcyjność wynosiła $L = \SI{0.1}{\henry}$, a~w~tej części opór $R = \SI{100}{\ohm}$.
+Amplitudy obu kanałów odczytywano funkcją pomiarową Peak-Peak oscyloskopu, czyli jako
+napięcia międzyszczytowe. Skalę każdego kanału dobierano tak, aby przebieg zajmował
+większość ekranu, nie wychodząc poza niego, i~notowano ją przy każdym odczycie. Korzystano
+przy tym z~płynnej regulacji czułości (tryb Fine), dlatego skale nie należą do ciągu 1--2--5.
+
+Na wejście układu podano sygnał sinusoidalny o~częstotliwości \SI{1}{\kilo\hertz}
+i~napięciu międzyszczytowym ok.~\SI{5}{\volt} na zaciskach WE (napięcie generatora bez
+obciążenia ok.~\SI{6.3}{\volt}, część~\ref{sec:opr_tuning}), a~na dekadzie ustawiono
+pojemność $C_t = \SI{253.3}{\nano\farad}$, odpowiadającą wzorowi~\eqref{eq:omega0}.
+Dostrojenie sprawdzono, zmieniając częstotliwość generatora w~otoczeniu \SI{1}{\kilo\hertz}
+i~obserwując amplitudę na wyjściu; w~rezonansie przebiegi wejściowy i~wyjściowy były w~fazie.
+Następnie dla $f_k = 3, 5, 7, 9, \SI{11}{\kilo\hertz}$ ustawiano na generatorze częstotliwość
+$f_k$, a~na dekadzie pojemność obliczoną ze wzoru~\eqref{eq:omega0}, po czym zmieniano ją
+z~krokiem \SI{0.1}{\nano\farad} aż do uzyskania maksymalnej amplitudy na wyjściu. Otrzymaną
+pojemność $C_d$ oraz amplitudy $A_{k,\text{WE}}$ i~$A_{k,\text{WY}}$ zanotowano.
+
+1 grudnia, po wykonaniu pozostałych części ćwiczenia, pomiar amplitud $A_{k,\text{WE}}$
+i~$A_{k,\text{WY}}$ powtórzono przy amplitudzie generatora \SI{10}{\volt}, ustawiając
+pojemności $C_d$ z~pierwszego terminu i~częstotliwości dokładnie równe $f_k$, bez ponownego
+dostrajania.
+
+Na koniec odłączono dekadę indukcyjności od układu i~zmierzono multimetrem jej opór dla
+prądu stałego przy nastawie $L = \SI{0.1}{\henry}$.
+
+\subsection{Analiza sygnałów prostokątnego i~trójkątnego}\label{sec:proc_signals}
+
+Z~generatora podano sygnał prostokątny o~częstotliwości \SI{1}{\kilo\hertz} i~amplitudzie
+nastawionej na \SI{10}{\volt}, której nie zmieniano do końca serii. Układ dostrajano kolejno
+do częstotliwości $f_k = k \cdot \SI{1}{\kilo\hertz}$ dla $k = 1, 3, \ldots, 11$, ustawiając
+na dekadzie pojemności $C_d$ wyznaczone w~części~\ref{sec:proc_tuning}. Dla każdego $k$
+odczytano napięcie międzyszczytowe sygnału wejściowego $U_\text{WE}$ (funkcją Peak-Peak)
+oraz napięcie międzyszczytowe składowej o~częstotliwości $f_k$ na wyjściu $U_{k,\text{WY}}$.
+
+Dla $k = 1$ przebieg wyjściowy był praktycznie sinusoidalny i~$U_{1,\text{WY}}$ odczytano
+funkcją Peak-Peak. Dla $k \ge 3$ na sinusoidę o~częstotliwości $f_k$ nakładały się
+przenoszone przez układ sąsiednie harmoniczne, przez co przebieg przesuwał się w~górę
+i~w~dół w~rytm sygnału wejściowego. Amplitudę odczytywano wtedy kursorami w~obrębie jednej
+połówki okresu sygnału prostokątnego, jako różnicę między najwyższym maksimum a~średnią
+z~najniższego i~najwyższego minimum.
+% TODO (Karol): sprawdzić, czy k = 3 i 5 dla prostokąta mierzono tą samą metodą
+
+Pomiar powtórzono dla sygnału trójkątnego o~tej samej częstotliwości i~nastawionej amplitudzie.
+Przy najmniejszych sygnałach ($k \ge 7$) włączono uśrednianie przebiegów w~oscyloskopie.
+% TODO (Karol): potwierdzić, że uśrednianie było włączone
+
+\subsection{Krzywe rezonansowe}\label{sec:proc_resonance}
+
+Z~generatora podano sygnał sinusoidalny o~amplitudzie nastawionej na \SI{10}{\volt}.
+Zmierzono pięć krzywych rezonansowych przy nastawach zestawionych w~Tabeli~\ref{tab:serie}.
+Pojemności dobrano z~części~\ref{sec:proc_tuning}, tak aby układ był dostrojony do
+\SIlist{3;5;7}{\kilo\hertz}. Dla każdej serii częstotliwość generatora zmieniano od
+\SIrange{1}{10}{\kilo\hertz}: daleko od rezonansu co \SI{1}{\kilo\hertz}, w~odległości
+do \SI{1.2}{\kilo\hertz} od $f_0$ co \SIrange{0.1}{0.4}{\kilo\hertz}, a~w~odległości do
+\SI{0.2}{\kilo\hertz} od $f_0$ co \SI{50}{\hertz} --- łącznie 28 punktów w~serii. Przy
+każdej częstotliwości odczytano funkcją Peak-Peak amplitudy $A_\text{WE}$ i~$A_\text{WY}$.
+
+\begin{table}[H]
+    \centering
+    \caption{Nastawy układu w~kolejnych seriach pomiaru krzywych rezonansowych;
+             $L = \SI{0.1}{\henry}$ we wszystkich seriach.}\label{tab:serie}
+    \begin{tabular}{S[table-format=1.0] S[table-format=2.1] S[table-format=3.0]}
+        \toprule
+        {$f_0$ [kHz]} & {$C$ [nF]} & {$R$ [$\Omega$]} \\
+        \midrule
+        3 & 29.0 & 100 \\
+        5 & 10.3 & 100 \\
+        7 & 5.0  & 100 \\
+        5 & 10.3 & 200 \\
+        5 & 10.3 & 500 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+% -------------------------------------------
+\section{Wyniki pomiarów}
+% -------------------------------------------
+
+Wszystkie napięcia odczytywano jako wartości międzyszczytowe; współczynniki Fouriera $b_k$
+są natomiast amplitudami, czyli połową tych wartości. Niepewność odczytu napięcia
+wynika z~dokładności wzmocnienia oscyloskopu ($\pm 3\,\%$ pełnej skali, czyli 8~działek)
+przy rozkładzie jednostajnym:
+\begin{equation}
+    u(A) = \frac{0{,}03 \cdot 8\,d}{\sqrt{3}},
+    \label{eq:uA}
+\end{equation}
+gdzie $d$ --- nastawiona skala kanału [V/dz.]; przy przebiegach zajmujących większość ekranu
+wynosi ona 1,5--3\,\% odczytu. Dla czułości poniżej \SI{10}{\milli\volt}/dz. producent
+podaje $\pm 4\,\%$ pełnej skali~\cite{keysight}, więc dla trzech odczytów (\SI{1}{\kilo\hertz}
+w~serii $f_0 = \SI{7}{\kilo\hertz}$ oraz $k = 9$ i~11 dla sygnału trójkątnego) we wzorze~\eqref{eq:uA}
+zamiast 0,03 przyjęto 0,04. Niepewność częstotliwości generatora jest pomijalna, a~niepewność
+pojemności $C_d$ przyjęto równą krokowi dekady, $u(C_d) = \SI{0.1}{\nano\farad}$. Jest to
+rozdzielczość nastawy, a~nie dokładność: tolerancja dekady wynosi $\pm 5\,\%$. Pojemności $C_d$
+nie wchodzą jednak do obliczeń współczynników Fouriera, które zależą tylko od amplitud.
+
+\subsection{Badanie tłumienia układu}
+
+Wyniki kalibracji układu zestawiono w~Tabeli~\ref{tab:kalibracja}. Dekada pojemności
+dla $f_k = \SI{1}{\kilo\hertz}$ wymagała nastawy równej teoretycznej, a~dla pozostałych
+częstotliwości różnice $C_d - C_t$ nie przekraczały \SI{0.9}{\nano\farad}.
+Opór dekady indukcyjności (\SI{0.1}{\henry}) dla prądu stałego wyniósł
+$R_{DC} = \SI{65.11}{\ohm}$.
+% TODO (Karol): czy odjęto opór przewodów multimetru?
+
+\begin{table}[H]
+    \centering
+    \footnotesize
+    \caption{Kalibracja układu sygnałem sinusoidalnym: pojemność teoretyczna $C_t$
+             i~nastawiona po dostrojeniu $C_d$ ($u(C_d) = \SI{0.1}{\nano\farad}$) oraz napięcia
+             międzyszczytowe na wejściu i~wyjściu układu w~dwóch terminach pomiarów.}\label{tab:kalibracja}
+    \begin{tabular}{S[table-format=2.0] S[table-format=3.2] S[table-format=3.1] S[table-format=1.2]@{\,$\pm$\,}S[table-format=1.2] S[table-format=1.3]@{\,$\pm$\,}S[table-format=1.3] S[table-format=1.2]@{\,$\pm$\,}S[table-format=1.2] S[table-format=1.3]@{\,$\pm$\,}S[table-format=1.3]}
+        \toprule
+        & & & \multicolumn{4}{c}{24 listopada (generator 6,3 Vpp)} & \multicolumn{4}{c}{1 grudnia (generator 10,4 Vpp)} \\
+        \cmidrule(lr){4-7} \cmidrule(lr){8-11}
+        {$k$} & {$C_t$ [nF]} & {$C_d$ [nF]} & \multicolumn{2}{c}{$A_{k,\text{WE}}$ [V]} & \multicolumn{2}{c}{$A_{k,\text{WY}}$ [V]}
+              & \multicolumn{2}{c}{$A_{k,\text{WE}}$ [V]} & \multicolumn{2}{c}{$A_{k,\text{WY}}$ [V]} \\
+        \midrule
+        1 & 253.30 & 253.3 & 4.84 & 0.09 & 2.80 & 0.05 & 8.08 & 0.15 & 4.64 & 0.08 \\
+        3 & 28.14 & 29.0 & 5.06 & 0.12 & 2.41 & 0.05 & 8.46 & 0.16 & 3.84 & 0.07 \\
+        5 & 10.13 & 10.3 & 5.24 & 0.12 & 2.10 & 0.04 & 9.07 & 0.17 & 2.72 & 0.05 \\
+        7 & 5.17 & 5.0 & 5.48 & 0.11 & 1.54 & 0.04 & 9.32 & 0.17 & 2.07 & 0.04 \\
+        9 & 3.13 & 3.2 & 5.63 & 0.11 & 1.178 & 0.021 & 9.62 & 0.17 & 1.490 & 0.027 \\
+        11 & 2.09 & 2.0 & 5.91 & 0.12 & 0.847 & 0.015 & 9.87 & 0.17 & 1.109 & 0.019 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsection{Analiza sygnałów prostokątnego i~trójkątnego}
+
+Amplitudy sygnału wejściowego i~składowej o~częstotliwości $f_k$ na wyjściu układu
+zestawiono w~Tabeli~\ref{tab:sygnaly}. Niepewności podane w~tabeli obejmują tylko
+dokładność oscyloskopu~\eqref{eq:uA}.
+
+\begin{table}[H]
+    \centering
+    \footnotesize
+    \caption{Napięcia międzyszczytowe sygnału wejściowego $U_\text{WE}$ i~składowej
+             o~częstotliwości $f_k$ na wyjściu $U_{k,\text{WY}}$ dla sygnałów prostokątnego
+             i~trójkątnego o~częstotliwości \SI{1}{\kilo\hertz}; $C$ --- nastawa pojemności.}\label{tab:sygnaly}
+    \begin{tabular}{S[table-format=2.0] S[table-format=3.1] S[table-format=2.2]@{\,$\pm$\,}S[table-format=1.2] S[table-format=1.3]@{\,$\pm$\,}S[table-format=1.3] S[table-format=2.2]@{\,$\pm$\,}S[table-format=1.2] S[table-format=1.3]@{\,$\pm$\,}S[table-format=1.3]}
+        \toprule
+        & & \multicolumn{4}{c}{sygnał prostokątny} & \multicolumn{4}{c}{sygnał trójkątny} \\
+        \cmidrule(lr){3-6} \cmidrule(lr){7-10}
+        {$k$} & {$C$ [nF]} & \multicolumn{2}{c}{$U_\text{WE}$ [V]} & \multicolumn{2}{c}{$U_{k,\text{WY}}$ [V]}
+              & \multicolumn{2}{c}{$U_\text{WE}$ [V]} & \multicolumn{2}{c}{$U_{k,\text{WY}}$ [V]} \\
+        \midrule
+        1 & 253.3 & 10.37 & 0.28 & 5.77 & 0.12 & 8.49 & 0.18 & 3.72 & 0.07 \\
+        3 & 29.0 & 10.47 & 0.28 & 1.91 & 0.04 & 10.19 & 0.20 & 0.491 & 0.009 \\
+        5 & 10.3 & 10.50 & 0.28 & 0.948 & 0.018 & 10.30 & 0.20 & 0.174 & 0.003 \\
+        7 & 5.0 & 10.34 & 0.19 & 0.474 & 0.014 & 10.30 & 0.20 & 0.092 & 0.002 \\
+        9 & 3.2 & 10.51 & 0.24 & 0.289 & 0.007 & 10.36 & 0.20 & 0.062 & 0.001 \\
+        11 & 2.0 & 10.36 & 0.19 & 0.182 & 0.005 & 10.36 & 0.20 & 0.048 & 0.001 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Przy $k = 1$ napięcie wejściowe sygnału trójkątnego jest wyraźnie mniejsze niż przy
+pozostałych $k$ (\SI{8.49}{\volt} wobec \SIrange{10.19}{10.36}{\volt}); dla sygnału
+prostokątnego takiej różnicy nie ma.
+
+\subsection{Krzywe rezonansowe}
+
+Zmierzone krzywe rezonansowe przedstawiono na Rysunkach~\ref{fig:res_f0_raw}
+i~\ref{fig:res_R_raw}, a~pełne dane w~Tabeli~\ref{tab:rezonans}. Amplituda wejściowa
+w~każdej serii malała w~pobliżu rezonansu, z~ok.~\SI{10.4}{\volt} daleko od niego do
+\SIrange{8.6}{9.6}{\volt} w~maksimum.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.82\textwidth]{resonance_f0_raw.pdf}
+    \caption{Napięcie międzyszczytowe na wyjściu układu w~funkcji częstotliwości
+             dla układu dostrojonego do $f_0 = 3$, 5 i~\SI{7}{\kilo\hertz} przy
+             $R = \SI{100}{\ohm}$. Słupki błędów odpowiadają niepewności~\eqref{eq:uA}.}\label{fig:res_f0_raw}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.82\textwidth]{resonance_R_raw.pdf}
+    \caption{Napięcie międzyszczytowe na wyjściu układu w~funkcji częstotliwości
+             dla układu dostrojonego do $f_0 = \SI{5}{\kilo\hertz}$ przy oporze
+             $R = 100$, 200 i~\SI{500}{\ohm}. Słupki błędów odpowiadają niepewności~\eqref{eq:uA}.}\label{fig:res_R_raw}
+\end{figure}
+
+\begin{table}[H]
+    \centering
+    \scriptsize
+    \caption{Napięcia międzyszczytowe na wejściu $A_\text{WE}$ i~wyjściu $A_\text{WY}$ układu
+             w~funkcji częstotliwości $f$ dla pięciu serii (oznaczenie: $f_0$ [kHz] / $R$ [$\Omega$]).
+             Niepewności wg wzoru~\eqref{eq:uA} wynoszą 1,5--3\,\% odczytu.}\label{tab:rezonans}
+    \setlength{\tabcolsep}{2.5pt}
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{S[table-format=2.2] S[table-format=2.2] S[table-format=1.3] S[table-format=2.2] S[table-format=2.2] S[table-format=1.3] S[table-format=2.2] S[table-format=2.2] S[table-format=1.3] S[table-format=2.2] S[table-format=2.2] S[table-format=1.3] S[table-format=2.2] S[table-format=2.2] S[table-format=1.3]}
+        \toprule
+        \multicolumn{3}{c}{3 / 100} & \multicolumn{3}{c}{5 / 100} & \multicolumn{3}{c}{7 / 100} & \multicolumn{3}{c}{5 / 200} & \multicolumn{3}{c}{5 / 500} \\
+        {$f$ [kHz]} & {$A_\text{WE}$ [V]} & {$A_\text{WY}$ [V]} & {$f$ [kHz]} & {$A_\text{WE}$ [V]} & {$A_\text{WY}$ [V]} & {$f$ [kHz]} & {$A_\text{WE}$ [V]} & {$A_\text{WY}$ [V]} & {$f$ [kHz]} & {$A_\text{WE}$ [V]} & {$A_\text{WY}$ [V]} & {$f$ [kHz]} & {$A_\text{WE}$ [V]} & {$A_\text{WY}$ [V]} \\
+        \midrule
+        1 & 10.42 & 0.228 & 1 & 10.42 & 0.099 & 1 & 10.33 & 0.066 & 1 & 10.42 & 0.155 & 1 & 10.42 & 0.369 \\
+        1.8 & 10.26 & 0.544 & 2 & 10.42 & 0.179 & 2 & 10.33 & 0.101 & 2 & 10.42 & 0.336 & 2 & 10.42 & 0.808 \\
+        2 & 10.30 & 0.695 & 3 & 10.42 & 0.333 & 3 & 10.33 & 0.150 & 3 & 10.42 & 0.628 & 3 & 10.36 & 1.53 \\
+        2.2 & 10.30 & 0.892 & 3.8 & 10.30 & 0.611 & 4 & 10.33 & 0.227 & 3.8 & 10.30 & 1.173 & 3.8 & 10.30 & 2.81 \\
+        2.4 & 10.19 & 1.22 & 4 & 10.30 & 0.741 & 5 & 10.33 & 0.364 & 4 & 10.30 & 1.43 & 4 & 10.19 & 3.36 \\
+        2.6 & 10.02 & 1.80 & 4.2 & 10.25 & 0.942 & 5.8 & 10.28 & 0.616 & 4.2 & 10.25 & 1.81 & 4.2 & 10.19 & 4.06 \\
+        2.7 & 9.73 & 2.24 & 4.4 & 10.19 & 1.241 & 6 & 10.22 & 0.744 & 4.4 & 10.13 & 2.38 & 4.4 & 10.07 & 5.01 \\
+        2.8 & 9.38 & 2.87 & 4.6 & 9.96 & 1.78 & 6.2 & 10.17 & 0.936 & 4.6 & 9.96 & 3.28 & 4.6 & 9.84 & 6.14 \\
+        2.85 & 9.09 & 3.17 & 4.7 & 9.73 & 2.18 & 6.4 & 10.12 & 1.228 & 4.7 & 9.73 & 3.88 & 4.7 & 9.78 & 6.65 \\
+        2.9 & 8.80 & 3.44 & 4.8 & 9.38 & 2.48 & 6.6 & 9.84 & 1.65 & 4.8 & 9.49 & 4.14 & 4.8 & 9.67 & 7.11 \\
+        2.95 & 8.68 & 3.63 & 4.85 & 9.20 & 2.59 & 6.7 & 9.68 & 1.81 & 4.85 & 9.26 & 4.58 & 4.85 & 9.67 & 7.26 \\
+        3 & 8.57 & 3.67 & 4.9 & 9.09 & 2.69 & 6.8 & 9.46 & 1.92 & 4.9 & 9.26 & 4.75 & 4.9 & 9.62 & 7.33 \\
+        3.05 & 8.74 & 3.61 & 4.95 & 9.03 & 2.66 & 6.85 & 9.40 & 2.01 & 4.95 & 9.20 & 4.80 & 4.95 & 9.62 & 7.34 \\
+        3.1 & 9.03 & 3.34 & 5 & 9.03 & 2.74 & 6.9 & 9.40 & 2.00 & 5 & 9.26 & 4.70 & 5 & 9.61 & 7.37 \\
+        3.15 & 9.26 & 3.04 & 5.05 & 9.15 & 2.66 & 6.95 & 9.35 & 2.02 & 5.05 & 9.26 & 4.56 & 5.05 & 9.67 & 7.26 \\
+        3.2 & 9.49 & 2.74 & 5.1 & 9.26 & 2.55 & 7 & 9.40 & 1.98 & 5.1 & 9.38 & 4.46 & 5.1 & 9.67 & 7.14 \\
+        3.3 & 9.84 & 2.20 & 5.15 & 9.38 & 2.45 & 7.05 & 9.40 & 1.97 & 5.15 & 9.49 & 4.27 & 5.15 & 9.73 & 6.99 \\
+        3.4 & 9.96 & 1.83 & 5.2 & 9.61 & 2.28 & 7.1 & 9.46 & 1.89 & 5.2 & 9.61 & 4.05 & 5.2 & 9.78 & 6.80 \\
+        3.6 & 10.19 & 1.35 & 5.3 & 9.84 & 1.95 & 7.15 & 9.51 & 1.84 & 5.3 & 9.84 & 3.51 & 5.3 & 9.88 & 6.31 \\
+        3.8 & 10.19 & 1.09 & 5.4 & 9.96 & 1.66 & 7.2 & 9.62 & 1.75 & 5.4 & 9.96 & 3.06 & 5.4 & 9.88 & 5.84 \\
+        4 & 10.30 & 0.902 & 5.6 & 10.19 & 1.243 & 7.3 & 9.79 & 1.59 & 5.6 & 10.13 & 2.35 & 5.6 & 10.03 & 4.91 \\
+        4.2 & 10.30 & 0.782 & 5.8 & 10.19 & 0.990 & 7.4 & 9.95 & 1.42 & 5.8 & 10.19 & 1.91 & 5.8 & 10.09 & 4.17 \\
+        5 & 10.36 & 0.523 & 6 & 10.30 & 0.821 & 7.6 & 10.12 & 1.118 & 6 & 10.25 & 1.62 & 6 & 10.19 & 3.63 \\
+        6 & 10.36 & 0.374 & 6.2 & 10.30 & 0.714 & 7.8 & 10.22 & 0.902 & 6.2 & 10.30 & 1.37 & 6.2 & 10.19 & 3.20 \\
+        7 & 10.42 & 0.301 & 7 & 10.30 & 0.459 & 8 & 10.22 & 0.756 & 7 & 10.30 & 0.897 & 7 & 10.29 & 2.16 \\
+        8 & 10.42 & 0.252 & 8 & 10.36 & 0.337 & 8.2 & 10.22 & 0.653 & 8 & 10.36 & 0.637 & 8 & 10.28 & 1.56 \\
+        9 & 10.42 & 0.219 & 9 & 10.42 & 0.271 & 9 & 10.28 & 0.439 & 9 & 10.36 & 0.512 & 9 & 10.28 & 1.216 \\
+        10 & 10.42 & 0.188 & 10 & 10.42 & 0.233 & 10 & 10.28 & 0.321 & 10 & 10.42 & 0.417 & 10 & 10.33 & 0.998 \\
+        \bottomrule
+    \end{tabular}}
+\end{table}
+
+% -------------------------------------------
+\section{Opracowanie wyników}
+% -------------------------------------------
+
+\subsection{Badanie tłumienia układu}\label{sec:opr_tuning}
+
+Współczynnik przenoszenia układu dla częstotliwości $f_k$ wyznaczono ze wzoru~\eqref{eq:Ak},
+a~jego niepewność z~prawa propagacji niepewności:
+\begin{equation}
+    u(A_k) = A_k\sqrt{\left(\frac{u(A_{k,\text{WY}})}{A_{k,\text{WY}}}\right)^2
+                    + \left(\frac{u(A_{k,\text{WE}})}{A_{k,\text{WE}}}\right)^2}.
+    \label{eq:uAk}
+\end{equation}
+W~rezonansie reaktancje cewki i~kondensatora znoszą się, a~napięcie na zaciskach WE
+odkłada się na oporze $R$ i~na oporze strat cewki $R_L$, więc $A_k = R/(R + R_L)$.
+Pozwala to wyznaczyć opór strat cewki przy częstotliwości $f_k$:
+\begin{equation}
+    R_L = R\left(\frac{1}{A_k} - 1\right), \qquad
+    u(R_L) = \sqrt{\left(\frac{R\,u(A_k)}{A_k^2}\right)^2 + \left(\frac{1}{A_k} - 1\right)^2 u^2(R)},
+    \label{eq:RL}
+\end{equation}
+gdzie $u(R) = 0{,}05\,R/\sqrt{3}$ wynika z~tolerancji dekady oporu. Wyniki zestawiono
+w~Tabeli~\ref{tab:Ak} i~na Rysunku~\ref{fig:Ak}.
+
+\begin{table}[H]
+    \centering
+    \caption{Współczynniki przenoszenia $A_k$ i~opór strat cewki $R_L$ wyznaczone
+             z~kalibracji w~dwóch terminach.}\label{tab:Ak}
+    \begin{tabular}{S[table-format=2.0]
+                    S[table-format=1.3]@{\,$\pm$\,}S[table-format=1.3]
+                    S[table-format=3.0]@{\,$\pm$\,}S[table-format=2.0]
+                    S[table-format=1.4]@{\,$\pm$\,}S[table-format=1.4]
+                    S[table-format=3.0]@{\,$\pm$\,}S[table-format=2.0]}
+        \toprule
+        & \multicolumn{4}{c}{24 listopada (generator 6,3 Vpp)} & \multicolumn{4}{c}{1 grudnia (generator 10,4 Vpp)} \\
+        \cmidrule(lr){2-5} \cmidrule(lr){6-9}
+        {$k$} & \multicolumn{2}{c}{$A_k$} & \multicolumn{2}{c}{$R_L$ [$\Omega$]}
+              & \multicolumn{2}{c}{$A_k$} & \multicolumn{2}{c}{$R_L$ [$\Omega$]} \\
+        \midrule
+        1 & 0.579 & 0.015 & 73 & 5 & 0.574 & 0.015 & 74 & 5 \\
+        3 & 0.476 & 0.015 & 110 & 7 & 0.454 & 0.012 & 120 & 7 \\
+        5 & 0.401 & 0.012 & 150 & 9 & 0.300 & 0.008 & 233 & 11 \\
+        7 & 0.281 & 0.010 & 256 & 14 & 0.222 & 0.006 & 350 & 15 \\
+        9 & 0.209 & 0.006 & 378 & 17 & 0.155 & 0.004 & 546 & 23 \\
+        11 & 0.143 & 0.004 & 598 & 25 & 0.1124 & 0.0028 & 790 & 32 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}{0.48\textwidth}
+        \includegraphics[width=\textwidth]{calibration.pdf}
+        \caption{}\label{fig:Ak_a}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.48\textwidth}
+        \includegraphics[width=\textwidth]{coil_losses.pdf}
+        \caption{}\label{fig:Ak_b}
+    \end{subfigure}
+    \caption{(a) Współczynnik przenoszenia $A_k$ i~(b) opór strat cewki $R_L$ w~funkcji
+             częstotliwości dla obu kalibracji. Linia przerywana --- opór cewki dla prądu stałego
+             $R_{DC}$. Słupki błędów odpowiadają niepewnościom~\eqref{eq:uAk} i~\eqref{eq:RL}.}\label{fig:Ak}
+\end{figure}
+
+Poprawność modelu układu sprawdzono, wyznaczając napięcie generatora bez obciążenia
+$V_0 = A_{k,\text{WE}}(R_\Sigma + R_G)/R_\Sigma$, gdzie $R_\Sigma = R/A_k$, a~$R_G = \SI{50}{\ohm}$.
+Dla wszystkich $k$ otrzymano $V_0 = \SI{6.27(4)}{\volt}$ (24 listopada) i~$V_0 = \SI{10.39(3)}{\volt}$
+(1 grudnia; średnia i~odchylenie standardowe), czyli zmiany $A_{k,\text{WE}}$ między kolejnymi $k$
+wynikają w~całości z~obciążenia generatora przez układ o~oporze $R_\Sigma$.
+
+Wyznaczony w~ten sposób $R_L$ obejmuje wszystkie straty w~obwodzie poza opornikiem $R$:
+oprócz strat w~cewce także straty w~kondensatorze i~opory styków; nazywany jest dalej oporem
+strat cewki, bo jej udział przeważa. Przy \SI{1}{\kilo\hertz} wynosi on \SI{73(5)}{\ohm}, tylko
+o~ok.~\SI{8}{\ohm} więcej niż opór cewki dla prądu stałego $R_{DC} = \SI{65.11}{\ohm}$.
+Przy wyższych częstotliwościach $R_L$ rośnie kilkukrotnie, do \SI{598(25)}{\ohm} przy
+\SI{11}{\kilo\hertz} (24 listopada), co jest główną przyczyną spadku $A_k$ z~0,58 do 0,14.
+Dopasowanie zależności potęgowej do nadwyżki nad $R_{DC}$ w~zakresie 3--\SI{11}{\kilo\hertz}
+daje $R_L - R_{DC} \propto f^{1{,}9}$, czyli zależność bliską kwadratowej, charakterystyczną dla
+strat na prądy wirowe.
+
+Dla $k \ge 5$ współczynniki $A_k$ z~1 grudnia są o~21--26\,\% mniejsze niż z~24 listopada,
+podczas gdy dla $k = 1$ różnią się o~1\,\%. Rysunek~\ref{fig:losses_I} przedstawia opór strat
+przy \SI{5}{\kilo\hertz} w~funkcji międzyszczytowej wartości prądu w~rezonansie $I = U_\text{WY}/R$,
+z~obu kalibracji i~z~dopasowań krzywych rezonansowych (część~\ref{sec:opr_resonance}).
+Wszystkie punkty, z~obu dni, układają się na jednej rosnącej zależności: $R_L$ wzrasta
+od \SI{129(16)}{\ohm} przy $I = \SI{14.8}{\milli\ampere}$ do \SI{243(13)}{\ohm} przy
+$I = \SI{27.6}{\milli\ampere}$. Wskazuje to, że straty w~rdzeniu cewki zależą od amplitudy prądu,
+a~różnica między kalibracjami wynika z~różnej amplitudy sygnału, a~nie ze zmiany układu.
+Zależność ta jest jednak wnioskiem pośrednim: punkty z~dopasowań różnią się jednocześnie
+oporem $R$ i~prądem, a~kalibracje pochodzą z~różnych dni. Bezpośrednio można by ją sprawdzić,
+mierząc w~jednym terminie $A_5$ dla kilku amplitud generatora.
+Przy \SI{1}{\kilo\hertz} straty prądu zmiennego stanowią tylko ok.~\SI{8}{\ohm} z~$R_L$, dlatego
+zmiana amplitudy nie wpłynęła tam na $A_1$.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.72\textwidth]{losses_vs_current.pdf}
+    \caption{Opór strat cewki przy \SI{5}{\kilo\hertz} w~funkcji międzyszczytowej wartości
+             prądu w~rezonansie, wyznaczony z~kalibracji i~z~dopasowań krzywych rezonansowych.
+             Linia przerywana --- opór cewki dla prądu stałego.}\label{fig:losses_I}
+\end{figure}
+
+Amplituda prądu składowej $f_k$ w~pomiarach sygnałów prostokątnego i~trójkątnego wynosiła
+dla $k \ge 3$ od \SI{19}{\milli\ampere} ($k = 3$, prostokąt) do \SI{0.5}{\milli\ampere}
+($k = 11$, trójkąt), podczas gdy w~kalibracji z~24 listopada od \SI{24}{} do \SI{8.5}{\milli\ampere},
+a~z~1 grudnia od \SI{38}{} do \SI{11}{\milli\ampere}. Do wyznaczenia współczynników Fouriera
+użyto więc kalibracji z~24 listopada, wykonanej przy prądach bliższych rzeczywistym. Prądy
+składowych $k \ge 7$ (0,5--\SI{5}{\milli\ampere}) są jednak nadal kilkakrotnie mniejsze niż
+w~kalibracji (8--\SI{15}{\milli\ampere}). Jeżeli straty w~rdzeniu są nieliniowe, to ściśle
+biorąc nie obowiązuje też zasada superpozycji, na której opiera się wzór~\eqref{eq:Ukwy}:
+strumień w~rdzeniu zależy od prądu całkowitego, a~nie od prądu pojedynczej harmonicznej.
+
+\subsection{Analiza sygnałów prostokątnego i~trójkątnego}\label{sec:opr_signals}
+
+\paragraph{Amplituda sygnału.} Amplitudę generatora utrzymywano stałą w~obrębie serii, więc
+$U$ wyznaczono jako połowę średniej $U_\text{WE}$ dla $k = 3, \ldots, 11$:
+\begin{equation}
+    U = \frac{\overline{U}_\text{WE}}{2}, \qquad
+    u(U) = \frac{1}{2}\sqrt{\frac{\sigma^2(U_\text{WE})}{n} + \overline{u}^{\,2}(U_\text{WE})},
+    \label{eq:U}
+\end{equation}
+gdzie $n = 5$, a~$\overline{u}(U_\text{WE})$ --- średnia niepewność odczytu~\eqref{eq:uA}, która
+ma charakter systematyczny i~nie maleje przy uśrednianiu. Otrzymano $U = \SI{5.22(12)}{\volt}$
+dla sygnału prostokątnego i~$U = \SI{5.15(10)}{\volt}$ dla trójkątnego. Wartości przy $k = 1$
+pominięto, bo dla sygnału trójkątnego $U_\text{WE}$ jest wtedy zaniżone o~18\,\%: ok.~81\,\%
+wartości szczytowej trójkąta pochodzi od pierwszej harmonicznej ($8/\pi^2$, wzór~\eqref{eq:bk_triangle}),
+a~przy układzie dostrojonym do \SI{1}{\kilo\hertz} generator jest obciążany właśnie na tej
+częstotliwości. Dla sygnału prostokątnego takiego spadku nie ma, bo wartość międzyszczytową
+wyznaczają zbocza, na których wkład pierwszej harmonicznej jest bliski zeru.
+
+\paragraph{Współczynniki Fouriera.} Doświadczalne współczynniki wyznaczono ze wzoru~\eqref{eq:bk_exp},
+przyjmując za $U_{k,\text{WY}}$ połowę zmierzonego napięcia międzyszczytowego, a~ich niepewności
+z~prawa propagacji niepewności:
+\begin{equation}
+    u\!\left(b_k^\text{exp}\right) = b_k^\text{exp}\sqrt{\left(\frac{u(U_{k,\text{WY}})}{U_{k,\text{WY}}}\right)^2
+                                                    + \left(\frac{u(A_k)}{A_k}\right)^2}.
+    \label{eq:ubk}
+\end{equation}
+Wartości teoretyczne $b_k^\text{teor}$ obliczono ze wzorów~\eqref{eq:bk_square} i~\eqref{eq:bk_triangle},
+z~niepewnością $u(b_k^\text{teor}) = b_k^\text{teor}\,u(U)/U$.
+
+Współczynnik $A_k$ jest stosunkiem napięć na zaciskach WY i~WE, więc $b_k^\text{exp}$ to amplituda
+$k$-tej harmonicznej napięcia \emph{na zaciskach WE}. W~rezonansie układ pobiera prąd właśnie
+o~częstotliwości $f_k$, a~generator ma opór wewnętrzny $R_G$, więc ta harmoniczna jest osłabiona
+względem sygnału generatora o~czynnik:
+\begin{equation}
+    \eta_k = \frac{R_\Sigma}{R_\Sigma + R_G}, \qquad R_\Sigma = \frac{R}{A_k}.
+    \label{eq:eta}
+\end{equation}
+Wynik doświadczalny porównano więc z~$\eta_k b_k^\text{teor}$, a~zgodność oceniono testem $3\sigma$:
+\begin{equation}
+    z_k = \frac{\left|b_k^\text{exp} - \eta_k b_k^\text{teor}\right|}
+               {\sqrt{u^2\!\left(b_k^\text{exp}\right) + \eta_k^2\,u^2\!\left(b_k^\text{teor}\right)}}.
+    \label{eq:z}
+\end{equation}
+Wyniki zestawiono w~Tabelach~\ref{tab:bk_square} i~\ref{tab:bk_triangle} oraz na Rysunku~\ref{fig:bk}.
+
+\paragraph{Przeciek sąsiednich harmonicznych.} Układ dostrojony do $f_k$ przenosi także
+harmoniczne $m \neq k$, stłumione względem $k$-tej zgodnie ze wzorem~\eqref{eq:selectivity}.
+Względną amplitudę przecieku na wyjściu oszacowano jako:
+\begin{equation}
+    S_k = \sum_{m \neq k} \frac{|b_m|}{|b_k|}\left[1 + Q_k^2\left(\frac{m}{k} - \frac{k}{m}\right)^2\right]^{-1/2},
+    \qquad Q_k = \frac{2\pi f_k L}{R_\Sigma + R_G},
+    \label{eq:Sk}
+\end{equation}
+sumując po nieparzystych $m$ do 61 i~przyjmując $R_\Sigma$ jak dla $f_k$. Dobroć wynosi
+$Q_1 = 2{,}8$ i~$Q_k = 7$--11 dla $k \ge 3$. Wartości $S_k$ podano w~ostatnich kolumnach tabel.
+$S_k$ jest sumą amplitud bez uwzględnienia faz, więc stanowi oszacowanie przecieku z~góry
+i~nie mówi, o~ile przeciek zmienia odczyt kursorami.
+
+\paragraph{Symulacja odczytu.} Aby ocenić wpływ przecieku na odczyt, obliczono przebieg
+na wyjściu układu jako sumę harmonicznych do $m = 199$, z~oporem wewnętrznym generatora
+i~$R_L(f)$ interpolowanym z~kalibracji z~24 listopada, i~zastosowano do niego tę samą regułę
+odczytu co w~pomiarze (najwyższe maksimum minus średnia ze skrajnych minimów w~połówce okresu)
+dla ośmiu położeń okna. Stosunek symulowanego odczytu do czystej składowej $f_k$ zestawiono
+z~wynikiem pomiaru w~Tabeli~\ref{tab:symulacja}.
+
+\begin{table}[H]
+    \centering
+    \caption{Stosunek odczytu do czystej składowej $f_k$ na wyjściu: zakres z~symulacji reguły
+             odczytu dla różnych położeń okna oraz wartość zmierzona; $\Delta U$ --- nadwyżka
+             zmierzonego napięcia międzyszczytowego nad największym odczytem symulowanym.}\label{tab:symulacja}
+    \begin{tabular}{S[table-format=2.0] c S[table-format=1.2] c S[table-format=1.2] S[table-format=+1.3]}
+        \toprule
+        & \multicolumn{2}{c}{sygnał prostokątny} & \multicolumn{3}{c}{sygnał trójkątny} \\
+        \cmidrule(lr){2-3} \cmidrule(lr){4-6}
+        {$k$} & {symulacja} & {pomiar} & {symulacja} & {pomiar} & {$\Delta U$ [V]} \\
+        \midrule
+        3  & 0,95--1,10 & 1.12 & 0,89--1,22 & 1.38 & 0.054 \\
+        5  & 1,03--1,15 & 1.07 & 1,00--1,38 & 1.56 & 0.020 \\
+        7  & 1,10--1,24 & 1.01 & 1,05--1,60 & 2.19 & 0.025 \\
+        9  & 1,19--1,35 & 1.03 & 1,10--1,85 & 3.17 & 0.026 \\
+        11 & 1,33--1,54 & 1.13 & 1,21--2,28 & 5.20 & 0.027 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\begin{table}[H]
+    \centering
+    \caption{Współczynniki Fouriera sygnału prostokątnego ($U = \SI{5.22(12)}{\volt}$):
+             doświadczalne $b_k^\text{exp}$, teoretyczne $b_k^\text{teor}$, czynnik obciążenia
+             generatora $\eta_k$, stosunek $b_k^\text{exp}/(\eta_k b_k^\text{teor})$, wartość
+             testu~\eqref{eq:z} i~względny przeciek~\eqref{eq:Sk}.}\label{tab:bk_square}
+    \begin{tabular}{S[table-format=2.0]
+                    S[table-format=1.3]@{\,$\pm$\,}S[table-format=1.3]
+                    S[table-format=1.3]@{\,$\pm$\,}S[table-format=1.3]
+                    S[table-format=1.3] S[table-format=1.2] S[table-format=1.1] S[table-format=1.2]}
+        \toprule
+        {$k$} & \multicolumn{2}{c}{$b_k^\text{exp}$ [V]} & \multicolumn{2}{c}{$b_k^\text{teor}$ [V]}
+              & {$\eta_k$} & {$\dfrac{b_k^\text{exp}}{\eta_k b_k^\text{teor}}$} & {$z_k$} & {$S_k$} \\
+        \midrule
+        1 & 4.99 & 0.16 & 6.64 & 0.15 & 0.776 & 0.97 & 0.8 & 0.09 \\
+        3 & 2.01 & 0.07 & 2.21 & 0.05 & 0.808 & 1.12 & 2.6 & 0.33 \\
+        5 & 1.18 & 0.04 & 1.33 & 0.03 & 0.833 & 1.07 & 1.5 & 0.50 \\
+        7 & 0.84 & 0.04 & 0.949 & 0.022 & 0.877 & 1.01 & 0.3 & 0.77 \\
+        9 & 0.691 & 0.025 & 0.738 & 0.017 & 0.905 & 1.03 & 0.8 & 1.09 \\
+        11 & 0.635 & 0.024 & 0.604 & 0.014 & 0.933 & 1.13 & 2.6 & 1.63 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\begin{table}[H]
+    \centering
+    \caption{Współczynniki Fouriera sygnału trójkątnego ($U = \SI{5.15(10)}{\volt}$);
+             oznaczenia jak w~Tabeli~\ref{tab:bk_square}.}\label{tab:bk_triangle}
+    \begin{tabular}{S[table-format=2.0]
+                    S[table-format=1.3]@{\,$\pm$\,}S[table-format=1.3]
+                    S[table-format=1.4]@{\,$\pm$\,}S[table-format=1.4]
+                    S[table-format=1.3] S[table-format=1.2] S[table-format=2.1] S[table-format=1.2]}
+        \toprule
+        {$k$} & \multicolumn{2}{c}{$b_k^\text{exp}$ [V]} & \multicolumn{2}{c}{$|b_k^\text{teor}|$ [V]}
+              & {$\eta_k$} & {$\dfrac{b_k^\text{exp}}{\eta_k |b_k^\text{teor}|}$} & {$z_k$} & {$S_k$} \\
+        \midrule
+        1 & 3.22 & 0.10 & 4.18 & 0.08 & 0.776 & 0.99 & 0.2 & 0.02 \\
+        3 & 0.515 & 0.019 & 0.464 & 0.009 & 0.808 & 1.38 & 7.1 & 0.54 \\
+        5 & 0.217 & 0.008 & 0.167 & 0.003 & 0.833 & 1.56 & 9.3 & 0.87 \\
+        7 & 0.164 & 0.007 & 0.0852 & 0.0017 & 0.877 & 2.19 & 13.2 & 1.40 \\
+        9 & 0.148 & 0.005 & 0.0515 & 0.0010 & 0.905 & 3.17 & 19.3 & 2.02 \\
+        11 & 0.167 & 0.007 & 0.0345 & 0.0007 & 0.933 & 5.20 & 20.4 & 3.09 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}{0.48\textwidth}
+        \includegraphics[width=\textwidth]{bk_square.pdf}
+        \caption{}\label{fig:bk_a}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.48\textwidth}
+        \includegraphics[width=\textwidth]{bk_triangle.pdf}
+        \caption{}\label{fig:bk_b}
+    \end{subfigure}
+    \caption{Moduły współczynników Fouriera sygnału (a) prostokątnego i~(b) trójkątnego
+             w~skali logarytmicznej. Kółka --- wartości doświadczalne z~$A_k$ z~24 listopada,
+             krzyżyki --- z~$A_k$ z~1 grudnia; kwadraty --- teoria~\eqref{eq:bk_square},
+             \eqref{eq:bk_triangle}, romby --- teoria z~uwzględnieniem obciążenia generatora~\eqref{eq:eta}.
+             Słupki błędów odpowiadają niepewności~\eqref{eq:ubk}.}\label{fig:bk}
+\end{figure}
+
+Dla sygnału prostokątnego wszystkie współczynniki są zgodne z~$\eta_k b_k^\text{teor}$
+w~granicach niepewności: $z_k \le 2{,}6$, a~stosunek $b_k^\text{exp}/(\eta_k b_k^\text{teor})$
+mieści się w~przedziale 0,97--1,13. Bez uwzględnienia obciążenia generatora pierwszy
+współczynnik byłby niezgodny z~teorią: $b_1^\text{exp}/b_1^\text{teor} = 0{,}75$,
+co daje $|b_1^\text{exp} - b_1^\text{teor}|/u \approx 7{,}5$. Użycie kalibracji z~1 grudnia
+dałoby dla $k \ge 5$ wartości zawyżone o~25--42\,\% względem $\eta_k b_k^\text{teor}$ (z~$\eta_k$
+z~tej samej kalibracji) i~niezgodne z~teorią ($z_k = 4{,}6$--$7{,}4$).
+Dwa z~sześciu wyników mają jednak $z_k = 2{,}6$, co przy czysto losowych odchyleniach byłoby
+mało prawdopodobne. Niepewność~\eqref{eq:ubk} nie obejmuje metody odczytu kursorami:
+według symulacji (Tabela~\ref{tab:symulacja}) reguła odczytu może dla $k \ge 3$ dawać
+od 0,95 do 1,54 czystej składowej, zależnie od położenia okna. Zmierzone wartości dla $k \ge 7$
+leżą poniżej przewidywanego zakresu, czyli odczyt nie przebiegał dokładnie według
+symulowanej reguły. Niepewność metody odczytu jest więc rzędu 10--40\,\% i~dominuje nad
+niepewnością~\eqref{eq:ubk}.
+
+Dla sygnału trójkątnego zgodny jest tylko współczynnik $b_1$ ($z_1 = 0{,}2$). Dla $k \ge 3$
+wartości doświadczalne przekraczają teorię o~38\,\% ($k = 3$) do 420\,\% ($k = 11$).
+Dla $k \ge 7$ wartości $b_k^\text{exp}$ przestają maleć (\SIrange{0.15}{0.17}{\volt}), mimo że
+$|b_k^\text{teor}|$ maleje dalej jak $1/k^2$. Symulacja (Tabela~\ref{tab:symulacja}) pokazuje,
+że przeciek wraz z~regułą odczytu tłumaczy tylko część nadwyżki: dla $k = 7$--11 daje
+odczyt 1,05--2,28 razy większy od czystej składowej, a~zmierzono 2,2--5,2 razy więcej.
+Pozostała nadwyżka napięcia międzyszczytowego wynosi dla $k \ge 5$ prawie stałe
+\SIrange{0.020}{0.027}{\volt}, niezależnie od mierzonego napięcia.
+
+\paragraph{Rekonstrukcja sygnałów.} Sygnały zrekonstruowano ze wzoru~\eqref{eq:fourier}
+do $k = 11$ włącznie, z~$a_k = 0$. Dla sygnału trójkątnego znaki współczynników przyjęto ze
+wzoru~\eqref{eq:bk_triangle} ($+, -, +, \ldots$), ponieważ pomiar amplitudy ich nie daje.
+Rekonstrukcje przedstawiono na Rysunku~\ref{fig:rekonstrukcja}. Sygnał prostokątny
+zrekonstruowany ze współczynników doświadczalnych ma amplitudę mniejszą o~ok.~25\,\%,
+głównie z~powodu obciążenia generatora ($\eta_1 = 0{,}78$), i~wyraźniejsze oscylacje na płaskich odcinkach, bo względny
+udział wyższych harmonicznych jest większy niż w~teorii. Sygnał trójkątny zachowuje kształt,
+ale zawyżone $b_5$--$b_{11}$ wprowadzają widoczne zafalowania na zboczach.
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}{0.48\textwidth}
+        \includegraphics[width=\textwidth]{reconstruction_square.pdf}
+        \caption{}\label{fig:rek_a}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.48\textwidth}
+        \includegraphics[width=\textwidth]{reconstruction_triangle.pdf}
+        \caption{}\label{fig:rek_b}
+    \end{subfigure}
+    \caption{Rekonstrukcja sygnału (a) prostokątnego i~(b) trójkątnego z~sześciu pierwszych
+             niezerowych wyrazów szeregu Fouriera ($k \le 11$): ze współczynników teoretycznych
+             (linia ciągła) i~doświadczalnych (linia przerywana); szara linia --- sygnał idealny
+             o~amplitudzie $U$.}\label{fig:rekonstrukcja}
+\end{figure}
+
+\subsection{Krzywe rezonansowe}\label{sec:opr_resonance}
+
+Do każdej krzywej dopasowano funkcję~\eqref{eq:fit} w~zmiennej $\omega = 2\pi f$, metodą
+najmniejszych kwadratów (\texttt{scipy.optimize.curve\_fit}) z~wagami $w_i = 1/u^2(A_{\text{WY},i})$
+(\texttt{absolute\_sigma=True}); niepewności parametrów to $u(P_i) = \sqrt{C_{ii}}$,
+gdzie $C$ --- macierz kowariancji, a~dla serii z~$\chi^2/\nu > 1$ przemnożono je przez
+$\sqrt{\chi^2/\nu}$. Wagi pochodzą z~niepewności~\eqref{eq:uA}, opisującej błąd wzmocnienia
+wspólny dla punktów mierzonych na tej samej skali, a~nie losowy rozrzut odczytów, dlatego
+wartość $\chi^2/\nu$ jest tu tylko przybliżoną miarą jakości dopasowania. W~układzie pomiarowym źródłem jest generator o~napięciu
+$V_0$ i~oporze $R_G$, a~prąd płynie przez opór całkowity $R_\text{tot} = R + R_L + R_G$,
+podczas gdy $U_\text{WY}$ mierzone jest tylko na $R$. Parametry~\eqref{eq:params} przyjmują
+wtedy postać:
+\begin{equation}
+    P_1 = \frac{R\,V_0}{L}, \qquad P_2 = \frac{1}{LC}, \qquad P_3 = \left(\frac{R_\text{tot}}{L}\right)^2,
+    \label{eq:params_tot}
+\end{equation}
+a~przy ustalonym $L = \SI{0.1}{\henry}$:
+\begin{equation}
+    C = \frac{1}{L P_2}, \qquad R_\text{tot} = L\sqrt{P_3}, \qquad V_0 = \frac{P_1 L}{R}, \qquad
+    f_0 = \frac{\sqrt{P_2}}{2\pi}, \qquad \Delta f = \frac{\sqrt{P_3}}{2\pi} = \frac{R_\text{tot}}{2\pi L},
+    \label{eq:derived}
+\end{equation}
+oraz opór strat cewki $R_L = R_\text{tot} - R - R_G$. Ich niepewności wynoszą:
+\begin{gather}
+    u(C) = \frac{C\,u(P_2)}{P_2}, \qquad u(R_\text{tot}) = \frac{L\,u(P_3)}{2\sqrt{P_3}}, \qquad
+    u(\Delta f) = \frac{u(P_3)}{4\pi\sqrt{P_3}}, \nonumber \\
+    u(V_0) = V_0\sqrt{\left(\frac{u(P_1)}{P_1}\right)^2 + \left(\frac{u(R)}{R}\right)^2}, \qquad
+    u(R_L) = \sqrt{u^2(R_\text{tot}) + u^2(R)}.
+    \label{eq:u_derived}
+\end{gather}
+Niepewności $L$ nie uwzględniono, bo producent dekady jej nie podaje.
+Parametry dopasowania zestawiono w~Tabeli~\ref{tab:fit}, wielkości z~nich wyznaczone
+w~Tabeli~\ref{tab:fit_derived}, a~krzywe na Rysunku~\ref{fig:res_fit}.
+
+\begin{table}[H]
+    \centering
+    \caption{Parametry dopasowania funkcji~\eqref{eq:fit} do krzywych rezonansowych
+             i~zredukowane $\chi^2$ ($\nu = 25$); niepewności przemnożone przez $\sqrt{\chi^2/\nu}$, gdy $\chi^2/\nu > 1$.}\label{tab:fit}
+    \begin{tabular}{S[table-format=1.0] S[table-format=3.0]
+                    S[table-format=1.3]@{\,$\pm$\,}S[table-format=1.3]
+                    S[table-format=2.3]@{\,$\pm$\,}S[table-format=1.3]
+                    S[table-format=2.2]@{\,$\pm$\,}S[table-format=1.2]
+                    S[table-format=2.1]}
+        \toprule
+        {$f_0$ [kHz]} & {$R$ [$\Omega$]} & \multicolumn{2}{c}{$P_1$ [$10^4$ V/s]}
+              & \multicolumn{2}{c}{$P_2$ [$10^8$ s$^{-2}$]} & \multicolumn{2}{c}{$P_3$ [$10^6$ s$^{-2}$]} & {$\chi^2/\nu$} \\
+        \midrule
+        3 & 100 & 1.073 & 0.005 & 3.506 & 0.007 & 8.50 & 0.18 & 1.1 \\
+        5 & 100 & 1.085 & 0.019 & 9.70 & 0.05 & 15.4 & 1.0 & 12.4 \\
+        7 & 100 & 1.10 & 0.03 & 18.94 & 0.13 & 29.7 & 2.9 & 26.6 \\
+        5 & 200 & 2.059 & 0.018 & 9.705 & 0.025 & 18.5 & 0.6 & 2.8 \\
+        5 & 500 & 5.02 & 0.03 & 9.658 & 0.025 & 46.1 & 1.0 & 1.3 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\begin{table}[H]
+    \centering
+    \footnotesize
+    \caption{Wielkości wyznaczone z~parametrów dopasowania wzorami~\eqref{eq:derived};
+             $C_\text{nast}$ --- nastawa dekady pojemności.}\label{tab:fit_derived}
+    \begin{tabular}{S[table-format=1.0] S[table-format=3.0]
+                    S[table-format=4.0]@{\,$\pm$\,}S[table-format=2.0]
+                    S[table-format=2.3]@{\,$\pm$\,}S[table-format=1.3]
+                    S[table-format=2.1]
+                    S[table-format=3.1]@{\,$\pm$\,}S[table-format=2.1]
+                    S[table-format=3.0]@{\,$\pm$\,}S[table-format=2.0]
+                    S[table-format=2.1]@{\,$\pm$\,}S[table-format=1.1]
+                    S[table-format=4.0]@{\,$\pm$\,}S[table-format=2.0]}
+        \toprule
+        {$f_0$} & {$R$} & \multicolumn{2}{c}{$f_0$ [Hz]} & \multicolumn{2}{c}{$C$ [nF]} & {$C_\text{nast}$ [nF]}
+              & \multicolumn{2}{c}{$R_\text{tot}$ [$\Omega$]} & \multicolumn{2}{c}{$R_L$ [$\Omega$]}
+              & \multicolumn{2}{c}{$V_0$ [V]} & \multicolumn{2}{c}{$\Delta f$ [Hz]} \\
+        \midrule
+        3 & 100 & 2980 & 3 & 28.52 & 0.06 & 29.0 & 291.6 & 3.0 & 142 & 4 & 10.7 & 0.3 & 464 & 5 \\
+        5 & 100 & 4958 & 12 & 10.31 & 0.05 & 10.3 & 393 & 13 & 243 & 13 & 10.8 & 0.4 & 625 & 21 \\
+        7 & 100 & 6927 & 23 & 5.28 & 0.04 & 5.0 & 545 & 26 & 395 & 26 & 11.0 & 0.4 & 867 & 42 \\
+        5 & 200 & 4958 & 6 & 10.304 & 0.026 & 10.3 & 430 & 7 & 180 & 9 & 10.3 & 0.3 & 684 & 11 \\
+        5 & 500 & 4946 & 6 & 10.354 & 0.027 & 10.3 & 679 & 7 & 129 & 16 & 10.0 & 0.3 & 1081 & 11 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}{0.48\textwidth}
+        \includegraphics[width=\textwidth]{resonance_f0.pdf}
+        \caption{}\label{fig:res_fit_a}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.48\textwidth}
+        \includegraphics[width=\textwidth]{resonance_R.pdf}
+        \caption{}\label{fig:res_fit_b}
+    \end{subfigure}
+    \caption{Krzywe rezonansowe z~dopasowaną funkcją~\eqref{eq:fit} (linie ciągłe) dla
+             (a)~$f_0 = 3$, 5, \SI{7}{\kilo\hertz} przy $R = \SI{100}{\ohm}$ i~(b)~$f_0 = \SI{5}{\kilo\hertz}$
+             przy $R = 100$, 200, \SI{500}{\ohm}. Linie kropkowane --- krzywe teoretyczne~\eqref{eq:Uwy}
+             obliczone z~nastaw $L$, $C$, $R$, z~$R_L = R_{DC}$, $R_G = \SI{50}{\ohm}$
+             i~$V_0 = \SI{10.39}{\volt}$.}\label{fig:res_fit}
+\end{figure}
+
+Częstotliwości rezonansowe wynoszą \SI{2980(3)}{}, \SI{4958(12)}{} i~\SI{6927(23)}{\hertz},
+o~0,7--1,1\,\% poniżej nominalnych. Pojemności z~dopasowania różnią się od nastaw o~$-1{,}6\,\%$
+(\SI{3}{\kilo\hertz}), $0{,}0$--$0{,}5\,\%$ (\SI{5}{\kilo\hertz}) i~$+5{,}6\,\%$ (\SI{7}{\kilo\hertz}).
+Dwie pierwsze wartości mieszczą się w~tolerancji dekady pojemności ($\pm 5\,\%$), ostatnia
+nieznacznie ją przekracza. Pojemność wyznaczona z~$P_2$ zawiera jednak także nieznaną odchyłkę
+indukcyjności od nastawy oraz pojemności resztkowe dekady i~połączeń, których względny udział
+jest największy przy najmniejszej nastawie (\SI{5}{\nano\farad}). Napięcie generatora
+$V_0 = \SIrange{10.0}{11.0}{\volt}$ z~dopasowań jest zgodne z~wartością \SI{10.39}{\volt}
+z~kalibracji z~1 grudnia w~granicach $2\sigma$, przy czym dla wartości z~kalibracji należy
+uwzględnić nie tylko rozrzut po $k$ (\SI{0.03}{\volt}), ale też błąd skali kanału~2
+(ok.~2\,\%, czyli \SI{0.2}{\volt}). Niepewność $V_0$ z~dopasowań wynika głównie
+z~tolerancji dekady oporu.
+
+Dopasowanie dla \SI{3}{\kilo\hertz} i~dla $R = \SI{500}{\ohm}$ jest dobre ($\chi^2/\nu = 1{,}1$ i~$1{,}3$),
+natomiast dla \SI{5}{\kilo\hertz} i~\SI{7}{\kilo\hertz} przy $R = \SI{100}{\ohm}$ wartości $\chi^2/\nu$
+wynoszą 12 i~27. W~odległości do \SI{0.4}{\kilo\hertz} od $f_0$ reszty nie przekraczają 4\,\% we wszystkich
+seriach. Zaobserwowano natomiast dwa systematyczne odchylenia od modelu, których przyczyny
+nie ustalono:
+\begin{itemize}
+    \item Najdalej od rezonansu po stronie niskich częstotliwości (1--\SI{3}{\kilo\hertz})
+          zmierzone napięcie przekracza model o~6--44\,\% i~te punkty dają największy wkład
+          do $\chi^2$. Przy \SI{1}{\kilo\hertz} nadwyżka wynosi \SIrange{0.01}{0.03}{\volt}
+          we wszystkich seriach, choć mierzone napięcia różnią się pięciokrotnie
+          (\SIrange{0.07}{0.37}{\volt}), więc względnie jest największa dla najmniejszych
+          sygnałów. Ma ona ten sam rząd wielkości co stała nadwyżka \SIrange{0.020}{0.027}{\volt}
+          w~pomiarach sygnału trójkątnego (część~\ref{sec:opr_signals}), więc oba efekty mogą
+          mieć wspólne źródło --- sygnał pasożytniczy dodający się do napięcia na kanale~1.
+    \item Dla \SI{7}{\kilo\hertz} zbocza krzywej (5,8--6,2 i~7,8--\SI{10}{\kilo\hertz}) leżą
+          4--9\,\% poniżej modelu. Możliwą przyczyną jest założenie stałego $R_\text{tot}$,
+          podczas gdy $R_L$ zależy od częstotliwości i~amplitudy prądu (część~\ref{sec:opr_tuning}).
+\end{itemize}
+
+Krzywe teoretyczne obliczone z~nastaw i~oporu cewki dla prądu stałego (Rysunek~\ref{fig:res_fit})
+mają dla $R = \SI{100}{\ohm}$ maksimum \SI{4.8}{\volt} niezależnie od $f_0$ i~są 1,4--2,5 razy
+węższe od zmierzonych, bo opór strat cewki przy tych częstotliwościach jest 2--6 razy większy
+niż $R_{DC}$. Dla $R = 200$ i~\SI{500}{\ohm} opornik stanowi większą część oporu obwodu i~różnica
+szerokości maleje do 1,37 i~1,10 raza.
+
+\paragraph{Wpływ oporu na kształt krzywej.} Ze wzrostem $R$ od 100 do \SI{500}{\ohm} szerokość
+połówkowa krzywej dla \SI{5}{\kilo\hertz} rośnie z~\SI{625(21)}{} do \SI{1081(11)}{\hertz},
+a~stosunek amplitudy wyjściowej do wejściowej w~maksimum z~0,30 do 0,77. Gdyby $R_L$
+nie zależało od $R$, zgodnie ze wzorem~\eqref{eq:derived} szerokość powinna rosnąć
+o~$\Delta R/(2\pi L)$, czyli o~\SI{159}{\hertz} przy zmianie $R$ ze 100 na \SI{200}{\ohm}
+i~o~\SI{637}{\hertz} przy zmianie ze 100 na \SI{500}{\ohm}. Zmierzony wzrost wynosi \SI{59}{}
+i~\SI{456}{\hertz}, ponieważ $R_L$ maleje z~\SI{243(13)}{} do \SI{129(16)}{\ohm}: większy opór $R$
+zmniejsza prąd w~rezonansie z~\SI{27.6}{} do \SI{14.8}{\milli\ampere}, a~wraz z~nim straty
+w~rdzeniu cewki (Rysunek~\ref{fig:losses_I}).
+
+% -------------------------------------------
+\section{Wnioski}
+% -------------------------------------------
+
+\subsection{Badanie tłumienia układu}
+
+Współczynnik przenoszenia układu maleje z~częstotliwością od $A_1 = \num{0.579(15)}$
+do $A_{11} = \num{0.143(4)}$, podczas gdy w~układzie idealnym w~rezonansie $A_k = 1$.
+Przyczyną są straty w~obwodzie, głównie w~cewce: opór strat rośnie od \SI{73(5)}{\ohm} przy
+\SI{1}{\kilo\hertz}, tylko o~ok.~\SI{8}{\ohm} więcej niż opór cewki dla prądu stałego
+$R_{DC} = \SI{65.11}{\ohm}$, do \SI{598(25)}{\ohm} przy \SI{11}{\kilo\hertz}. Nadwyżka nad $R_{DC}$
+rośnie w~przybliżeniu jak $f^{1{,}9}$, co odpowiada stratom na prądy wirowe. Wyniki wskazują
+ponadto, że straty zależą od amplitudy prądu: przy \SI{5}{\kilo\hertz} $R_L$ rośnie od
+\SI{129(16)}{\ohm} do \SI{243(13)}{\ohm}, gdy prąd rośnie od 15 do \SI{28}{\milli\ampere},
+a~punkty z~obu terminów leżą na jednej zależności. Tłumaczy to, dlaczego kalibracja przy
+\SI{10}{\volt} dała dla $k \ge 5$ współczynniki $A_k$ o~21--26\,\% mniejsze niż przy
+ok.~\SI{6}{\volt}, a~przy \SI{1}{\kilo\hertz} oba wyniki są zgodne. Zależności tej nie
+zmierzono jednak bezpośrednio, w~jednym terminie przy kilku amplitudach. Współczynniki $A_k$
+trzeba wyznaczać przy prądach zbliżonych do prądów mierzonych harmonicznych, a~dla $k \ge 7$
+warunek ten nie był spełniony. Stałość napięcia generatora bez obciążenia,
+$V_0 = \SI{6.27(4)}{\volt}$ i~\SI{10.39(3)}{\volt} dla wszystkich $k$, potwierdza, że
+generator zachowuje się jak źródło o~oporze wewnętrznym \SI{50}{\ohm}.
+
+\subsection{Analiza sygnałów prostokątnego i~trójkątnego}
+
+Współczynniki Fouriera sygnału prostokątnego są dla wszystkich $k = 1, \ldots, 11$ zgodne
+z~teorią~\eqref{eq:bk_square} w~granicach $3\sigma$ ($z_k \le 2{,}6$), po uwzględnieniu
+obciążenia generatora, co potwierdza zależność $b_k \propto 1/k$. Obciążenia nie można
+pominąć: dla $k = 1$ układ w~rezonansie ma opór $R_\Sigma = \SI{173}{\ohm}$, więc na zaciskach
+WE zostaje $\eta_1 = 0{,}78$ pierwszej harmonicznej generatora. Bez tej poprawki $b_1^\text{exp}$
+różni się od teorii o~25\,\%, czyli o~ok.~$7{,}5\sigma$. Dwa wyniki z~$z_k = 2{,}6$ wskazują
+jednak na efekty systematyczne rzędu 10\,\%, a~symulacja odczytu pokazuje, że niepewność
+metody odczytu kursorami (10--40\,\%) jest większa niż podane niepewności, więc zgodność dla
+$k \ge 3$ jest zgodnością w~granicach tej metody.
+
+Dla sygnału trójkątnego zgodny z~teorią~\eqref{eq:bk_triangle} jest tylko $b_1$
+($b_1^\text{exp}/(\eta_1 b_1^\text{teor}) = 0{,}99$, $z_1 = 0{,}2$). Dla $k \ge 3$ wartości
+doświadczalne są zawyżone o~38\,\% ($k = 3$) do 420\,\% ($k = 11$), co jest statystycznie
+istotne ($z_k = 7$--20). Przeciek niższych harmonicznych przez filtr o~dobroci $Q_k = 7$--11
+tłumaczy tylko część tej nadwyżki: według symulacji odczytu daje dla $k = 7$--11 wartości
+1,05--2,28 razy większe od czystej składowej, a~zmierzono 2,2--5,2 razy więcej. Pozostała
+nadwyżka ma dla $k \ge 5$ prawie stałą wartość \SIrange{0.020}{0.027}{\volt} (międzyszczytowo),
+tego samego rzędu co niewyjaśniona nadwyżka \SIrange{0.01}{0.03}{\volt} przy \SI{1}{\kilo\hertz}
+na krzywych rezonansowych. Wskazuje to na addytywny sygnał pasożytniczy na kanale~1,
+zsynchronizowany z~sygnałem wejściowym, którego uśrednianie nie usuwa. Możliwym źródłem jest
+przesłuch z~kanału~2 (ok.~\SI{10}{\volt}) do kanału~1: przy tłumieniu rzędu \SI{-50}{\decibel}
+dałby ok.~\SI{30}{\milli\volt}. Hipotezy tej nie sprawdzono; można to zrobić, zwierając wejście
+kanału~1 lub odłączając opornik $R$ i~odczytując kanał~1 przy \SI{10}{\volt} na kanale~2.
+Przy tak małych sygnałach (\SIrange{0.05}{0.09}{\volt} dla $k \ge 7$) metoda odczytu kursorami
+nie pozwala wyznaczyć współczynników trójkąta powyżej $k = 1$; pomiar przez transformatę Fouriera
+(funkcja FFT oscyloskopu) rozdzieliłby harmoniczne i~usunąłby zarówno przeciek, jak i~problem
+reguły odczytu. Rekonstrukcja z~sześciu wyrazów odtwarza jakościowo kształt obu sygnałów.
+
+\subsection{Krzywe rezonansowe}
+
+Częstotliwości rezonansowe wynoszą \SI{2980(3)}{}, \SI{4958(12)}{} i~\SI{6927(23)}{\hertz},
+o~0,7--1,1\,\% mniej niż nominalne. Pojemności z~dopasowania różnią się od nastaw o~$-1{,}6$
+do $+5{,}6\,\%$; ostatnia wartość nieznacznie przekracza tolerancję dekady pojemności, co można
+przypisać nieznanej odchyłce indukcyjności i~pojemnościom resztkowym. Napięcie generatora
+z~dopasowań, \SIrange{10.0}{11.0}{\volt}, jest zgodne z~kalibracją (\SI{10.39}{\volt})
+w~granicach $2\sigma$.
+
+Kształt krzywych wyznaczają straty w~cewce: przy $R = \SI{100}{\ohm}$ opór strat z~dopasowań wynosi \SIrange{142}{395}{\ohm},
+2--6 razy więcej niż $R_{DC}$, dlatego zmierzone krzywe są 1,4--2,5 razy szersze, a~ich maksima
+(\SIrange{2.0}{3.7}{\volt}) niższe niż krzywe teoretyczne obliczone z~$R_{DC}$ (\SI{4.8}{\volt}).
+
+Zwiększenie oporu $R$ ze 100 do \SI{500}{\ohm} przy $f_0 = \SI{5}{\kilo\hertz}$ poszerza krzywą
+z~\SI{625(21)}{} do \SI{1081(11)}{\hertz} i~podnosi stosunek amplitudy wyjściowej do wejściowej
+w~maksimum z~0,30 do 0,77: układ staje się mniej selektywny, a~większa część napięcia odkłada
+się na $R$. Szerokość rośnie o~\SI{456}{\hertz} zamiast o~$\Delta R/(2\pi L) = \SI{637}{\hertz}$,
+bo przy większym $R$ prąd w~rezonansie jest mniejszy (\SI{14.8}{} zamiast \SI{27.6}{\milli\ampere})
+i~opór strat cewki spada z~\SI{243(13)}{} do \SI{129(16)}{\ohm} --- jest to ten sam efekt, który
+prawdopodobnie odpowiada za różnicę kalibracji.
+
+Model~\eqref{eq:fit} ze stałym oporem opisuje krzywe w~otoczeniu rezonansu z~dokładnością
+do 4\,\%, ale dla \SI{5}{} i~\SI{7}{\kilo\hertz} przy $R = \SI{100}{\ohm}$ daje $\chi^2/\nu = 12$
+i~27; dla tych serii niepewności parametrów przemnożono przez $\sqrt{\chi^2/\nu} = 3{,}5$ i~$5{,}2$.
+Obniżenia zboczy krzywej \SI{7}{\kilo\hertz} opisano w~części~\ref{sec:opr_resonance} jako
+obserwację bez ustalonej przyczyny, a~nadwyżki napięcia przy niskich częstotliwościach mogą
+mieć to samo źródło co nadwyżka w~pomiarach sygnału trójkątnego.
+
+\begin{thebibliography}{9}
+\bibitem{skrypt}
+    \textit{Skrypt do ćwiczeń laboratoryjnych z~fizyki, I Pracownia Fizyczna}, ćwiczenie F1:
+    Analiza fourierowska, Wydział Fizyki, Astronomii i~Informatyki Stosowanej,
+    Uniwersytet Jagielloński, s.~179--184.
+\bibitem{mfg}
+    GW Instek, \textit{MFG-2000 Series Multi-Channel Function Generator --- Specifications},
+    \url{https://www.gwinstek.com/en-US/products/detail/MFG-2000} [dostęp: 24 listopada 2026].
+\bibitem{peaktech}
+    PeakTech, \textit{P 3265 / P 3275 --- Resistance and Capacitance Decade Box, Operation Manual},
+    \url{https://www.peaktech.de/media/25/c9/5c/1625659081/PeakTech_3265-3275_04-2021_DE-EN.pdf}
+    [dostęp: 1 grudnia 2026].
+\bibitem{keysight}
+    Keysight Technologies, \textit{InfiniiVision 1000 X-Series Oscilloscopes --- Data Sheet},
+    \url{https://www.keysight.com/kw/en/assets/7018-06411/data-sheets/5992-3484.pdf}
+    [dostęp: 24 listopada 2026].
+\end{thebibliography}
+
+\end{document}
+% =============================================
